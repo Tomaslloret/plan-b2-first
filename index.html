@@ -111,6 +111,16 @@ details.opt summary{cursor:pointer;padding:4px 0}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tally b{display:block;font:800 40px/1 Archivo,sans-serif}
 .tally span{font-size:14px;font-weight:600}
+.tst{grid-column:2/4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.ti{font:16px Inter,sans-serif;width:9em;min-height:38px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#addTest{min-height:44px;border-radius:10px}
+.ttab{max-width:760px}
+.tcards{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.tch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tp{border-top:1px solid var(--line);padding-top:8px}
+.tpr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;font-size:15px}
+.tpr span{white-space:nowrap;font-weight:600}
+.tpd{font-size:13px;color:var(--muted);margin-top:2px}
 .corr{margin:6px 0 0;padding-left:1.1em;font-size:14px}
 .corr li{margin-bottom:4px}
 .status{font-size:13px;color:var(--muted);margin-top:12px}
@@ -147,7 +157,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white
 th{font-weight:600;color:var(--print)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 a{color:var(--print)}
-@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main,.verdict{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.tcards{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main,.verdict{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.lab{font-size:12px;padding-right:6px}.dh{font-size:11px}.dh b{font-size:13px}.bub{height:12px}.exam{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row;gap:4px;padding:4px 3px}.exam b{font-size:13px}.figs{gap:10px 18px}.row{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}.cards{grid-template-columns:minmax(0,1fr)}#parts .row{grid-template-columns:8em minmax(0,1fr) auto}}
 </style>
 
@@ -187,6 +197,7 @@ a{color:var(--print)}
       <div class="addrow">
         <select id="addSel"></select>
         <span class="mins"><input type="number" id="addMin" min="1" max="600" inputmode="numeric" aria-label="Minutos"> min</span>
+        <input id="addTest" class="ti" list="testNames" maxlength="40" placeholder="Test (opcional)" aria-label="Parte de un test (opcional)">
         <button class="btn" type="submit">Agregar</button>
       </div>
       <p class="empty" id="addMsg"></p>
@@ -233,6 +244,13 @@ a{color:var(--print)}
   </div>
 </div></section>
 
+<section class="band lvband"><div class="wrap">
+  <h2>Mis tests</h2>
+  <p class="sub">Escribí el nombre del test (por ejemplo "Test 6", o solo "6") en cualquier ejercicio que hagas como parte de un examen de práctica. Acá se junta todo y ves la nota del test en cada habilidad.</p>
+  <div id="tests"></div>
+  <datalist id="testNames"></datalist>
+</div></section>
+
 <section class="band guide"><div class="wrap">
   <h2>Cuánto necesitás para aprobar</h2>
   <p class="sub">Puntos que equivalen a cada nivel en un examen de práctica, según las tablas de conversión de Cambridge para B2 First y First for Schools. Son aproximados: Cambridge ajusta la tabla de cada examen real según su dificultad.</p>
@@ -274,6 +292,7 @@ a{color:var(--print)}
 <script>
 {
 const PAPERS={R:'Reading',U:'Use of English',W:'Writing',L:'Listening',S:'Speaking'};
+const SHORTP={R:'Reading',U:'UoE',W:'Writing',L:'Listening',S:'Speaking'};
 const FOC={RU:'Reading & Use of English',W:'Writing',L:'Listening',S:'Speaking'};
 const FSH={RU:'R & UoE',W:'Writing',L:'Listening',S:'Speaking'};
 // raw marks (practice-test conversion) for 140 / 160 / 180, and the paper maximum
@@ -384,12 +403,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const ti=DAYS.findIndex(d=>pd(d.date).getTime()===today.getTime());
 let sel=ti>=0?ti:(today<pd(DAYS[0].date)?0:DAYS.length-1);
-let st={done:{},pts:{},note:{},extra:{},min:{},fb:{}};
+let st={done:{},pts:{},note:{},extra:{},min:{},fb:{},test:{}};
 const LS='planFirst.v2';
+const normT=v=>{v=String(v||'').trim().replace(/\s+/g,' ').slice(0,40);return /^\d+$/.test(v)?'Test '+v:v};
 const clean=o=>{const x={};const ex=o&&o.extra||{};Object.keys(ex).forEach(k=>{if(Array.isArray(ex[k])&&ex[k].length)x[k]=ex[k].filter(e=>e&&CAT[e.c]).map(e=>({id:String(e.id),c:e.c,m:Math.max(0,Math.min(600,+e.m||0))}))});
   const mn={};Object.entries(o&&o.min||{}).forEach(([k,v])=>{if(typeof v==='number'&&v>=0)mn[k]=Math.min(600,v)});
   const fb={};Object.entries(o&&o.fb||{}).forEach(([k,v])=>{if(v&&typeof v==='object'){const r=['bien','regular','mal'].includes(v.r)?v.r:'';const t=typeof v.t==='string'?v.t.slice(0,500):'';if(r||t)fb[k]={r,t}}});
-  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x,min:mn,fb}};
+  const ts={};Object.entries(o&&o.test||{}).forEach(([k,v])=>{const n=normT(v);if(n)ts[k]=n});
+  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x,min:mn,fb,test:ts}};
 try{const r=localStorage.getItem(LS);if(r)st=clean(JSON.parse(r))}catch(e){}
 
 // raw marks on the full paper -> Cambridge scale (piecewise linear through the published anchors)
@@ -426,7 +447,8 @@ function renderDay(){
   const speak=(pre,sc)=>{const f=st.fb[pre]||{};const has=sc.some((s,j)=>typeof st.pts[pre+'#'+j]==='number');
     return `<div class="fb"><span class="fbl">¿Cómo te fue con tu profe?</span><div class="seg" role="group" aria-label="Cómo te fue">${FBR.map(([r,l])=>`<button type="button" data-fb="${pre}" data-r="${r}" aria-pressed="${f.r===r}" class="r-${r}">${l}</button>`).join('')}</div><textarea class="fbt" data-fbt="${pre}" rows="2" maxlength="500" aria-label="Qué te corrigió" placeholder="¿Qué te corrigió? Ej.: decir 'I'm agree' está mal, es 'I agree'.">${esc(f.t||'')}</textarea></div>`
       +(sc.length?`<details class="opt"${has?' open':''}><summary>Ponerle puntaje (opcional)</summary>${scoreRows(pre,sc)}</details>`:'')};
-  const body=(pre,k,sc)=>k==='S'?speak(pre,sc):scoreRows(pre,sc);
+  const testField=pre=>`<div class="tst"><label for="t${pre}">Parte de un test</label><input id="t${pre}" class="ti" data-test="${pre}" list="testNames" maxlength="40" placeholder="Ej.: Test 6" value="${esc(st.test[pre]||'')}"></div>`;
+  const body=(pre,k,sc)=>k==='S'?speak(pre,sc):scoreRows(pre,sc)+(sc.length?testField(pre):'');
   const minIn=(attr,v)=>`<span class="m"><input class="mi" type="number" min="0" max="600" inputmode="numeric" ${attr} value="${v}" aria-label="Minutos"> min</span>`;
   $('tasks').innerHTML=d.tasks.map(x=>`<li class="task${st.done[x.id]?' ok':''}"><input type="checkbox" id="c${x.id}" data-id="${x.id}" ${st.done[x.id]?'checked':''}><label for="c${x.id}"><span class="chip">${FOC[x.k]}</span><br><span class="t">${esc(x.n)}</span></label>${minIn(`data-mid="${x.id}"`,mins(x))}<p class="d">${esc(x.d)}</p>${body(x.id,x.k,x.sc)}</li>`).join('')
    +ex.map(e=>{const c=CAT[e.c];return `<li class="task extra"><span class="xmark" aria-hidden="true"></span><span><span class="chip">Extra · ${FOC[c.k]}</span><br><span class="t">${esc(c.n)}</span></span>${minIn(`data-xmid="${esc(e.id)}"`,e.m)}<p class="d"><button type="button" class="link" data-rm="${esc(e.id)}">Quitar</button></p>${body('x'+e.id,c.k,c.sc)}</li>`}).join('');
@@ -442,6 +464,29 @@ function speakCard(){const keys=[];DAYS.forEach((d,i)=>{d.tasks.filter(x=>x.k===
   const fs=keys.map(([k,i])=>({...(st.fb[k]||{}),i})).filter(f=>f.r||f.t);const n=r=>fs.filter(f=>f.r===r).length;
   const corr=fs.filter(f=>f.t).slice(-3).reverse();
   return `<div class="card"><h3>Speaking</h3>${fs.length?`<div class="tally"><div><b class="lv-B2">${n('bien')}</b><span class="lv-B2">bien</span></div><div><b>${n('regular')}</b><span>más o menos</span></div><div><b class="lv-lo">${n('mal')}</b><span class="lv-lo">a mejorar</span></div></div>`:'<div class="est"><b style="color:var(--line)">–</b><span class="num">sin devoluciones todavía</span></div>'}<p class="need">Sin puntaje: acá se junta lo que te dice tu profe en cada clase.</p>${corr.length?`<div><span class="fbl">Últimas correcciones</span><ul class="corr">${corr.map(f=>{const dt=pd(DAYS[f.i].date);return `<li><span class="num">${dt.getDate()}/${dt.getMonth()+1}</span> ${esc(f.t)}</li>`}).join('')}</ul></div>`:''}</div>`}
+const PARTS={R:['1','5','6','7'],U:['2','3','4'],W:['E','2'],L:['1','2','3','4'],S:['S']};
+const PNAME={R:{1:'Parte 1',5:'Parte 5',6:'Parte 6',7:'Parte 7'},U:{2:'Parte 2',3:'Parte 3',4:'Parte 4'},W:{E:'Essay',2:'Parte 2'},L:{1:'Parte 1',2:'Parte 2',3:'Parte 3',4:'Parte 4'},S:{S:'Speaking'}};
+const cover=(p,l)=>/completo/i.test(l)?PARTS[p]:l==='Essay'?['E']:p==='S'?['S']:(l.match(/\d/g)||[]);
+function testsData(){const T={};allSC().forEach(e=>{const v=st.pts[e.key];const name=st.test[e.key.split('#')[0]];if(typeof v!=='number'||!name)return;
+  const t=T[name]=T[name]||{name,first:e.di,last:e.di,P:{}};t.first=Math.min(t.first,e.di);t.last=Math.max(t.last,e.di);
+  const q=t.P[e.p]=t.P[e.p]||{raw:0,max:0,cov:new Set(),items:[]};q.raw+=v;q.max+=e.max;cover(e.p,e.part).forEach(c=>q.cov.add(c));q.items.push({l:e.part,v,max:e.max})});
+  return Object.values(T).map(t=>{Object.entries(t.P).forEach(([p,q])=>{q.pct=q.raw/q.max;q.s=scale(p,q.pct*REQ[p].max)});const ps=Object.keys(t.P);t.s=ps.reduce((a,p)=>a+t.P[p].s,0)/ps.length;return t})
+   .sort((a,b)=>a.first-b.first||a.name.localeCompare(b.name,'es',{numeric:true}))}
+function renderTests(){const ts=testsData();
+  const names=[...new Set(Object.values(st.test))].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+  $('testNames').innerHTML=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
+  if(!ts.length){$('tests').innerHTML=`<p class="empty">${names.length?'Ya marcaste ejercicios como parte de un test: cuando les cargues el puntaje, aparece acá la nota.':'Todavía no marcaste ningún ejercicio como parte de un test. En cada ejercicio con puntaje hay un casillero "Parte de un test".'}</p>`;return}
+  const cols=['R','U','W','L'].concat(ts.some(t=>t.P.S)?['S']:[]);
+  const cell=q=>q?`<span class="lv-${lvl(q.s)[0]}">${fmtS(q.s)}</span>`:'<span class="num">–</span>';
+  const dd=i=>{const d=pd(DAYS[i].date);return d.getDate()+'/'+(d.getMonth()+1)};
+  let h=`<div class="scroll"><table class="ttab"><thead><tr><th>Test</th>${cols.map(p=>`<th class="n">${SHORTP[p]}</th>`).join('')}<th class="n">Nota</th></tr></thead><tbody>${ts.map(t=>`<tr><td>${esc(t.name)}</td>${cols.map(p=>`<td class="n">${cell(t.P[p])}</td>`).join('')}<td class="n"><b class="lv-${lvl(t.s)[0]}">${fmtS(t.s)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<div class="tcards">${ts.slice().reverse().map(t=>{const miss=['R','U','W','L'].filter(p=>!t.P[p]);const L=lvl(t.s);
+    return `<div class="card"><div class="tch"><h3>${esc(t.name)}</h3><span class="num">${t.first===t.last?dd(t.first):dd(t.first)+' a '+dd(t.last)}</span></div>
+    <div class="est"><b class="lv-${L[0]}">${fmtS(t.s)}</b><span class="lv-${L[0]}">${L[1]}</span></div>
+    <p class="need">${miss.length?`Nota parcial: falta${miss.length>1?'n':''} ${miss.map(p=>PAPERS[p]).join(', ')}.`:'Promedio de las habilidades que hiciste en este test.'}</p>
+    ${Object.keys(PAPERS).filter(p=>t.P[p]).map(p=>{const q=t.P[p],Lq=lvl(q.s);const all=PARTS[p].length;
+      return `<div class="tp"><div class="tpr"><b>${PAPERS[p]}</b><span class="num">${+q.raw.toFixed(1)}/${q.max}</span><span class="lv-${Lq[0]}">${fmtS(q.s)} · ${Lq[1]}</span></div><div class="tpd">${p==='S'?'':`${q.cov.size} de ${all} partes · `}${q.items.map(i=>`${esc(i.l.replace(/^(Reading|UoE|Listening|Writing) /,''))} ${+i.v.toFixed(1)}/${i.max}`).join(' · ')}</div></div>`}).join('')}</div>`}).join('')}</div>`;
+  $('tests').innerHTML=h}
 function renderLevels(){
   const es=entries();const ests={};Object.keys(PAPERS).forEach(p=>ests[p]=paperEst(es,p));
   const have=Object.keys(PAPERS).filter(p=>ests[p]);
@@ -479,7 +524,7 @@ function renderStats(){
   $('skills').innerHTML=Object.keys(FOC).map(k=>{const ts=ALL.filter(x=>x.k===k),a=ts.reduce((s,x)=>s+x.m,0),b=ts.filter(x=>st.done[x.id]).reduce((s,x)=>s+mins(x),0)+exAll.filter(e=>CAT[e.c]&&CAT[e.c].k===k).reduce((s,e)=>s+e.m,0);
     return `<div class="row"><span>${FSH[k]}</span><span class="bar"><i style="width:${a?Math.min(100,b/a*100):0}%"></i></span><span class="num">${b}/${a} min</span></div>`}).join('');
   $('minTot').textContent=`${dm} de ${tot} minutos del plan hechos`+(xm?`, más ${xm} min de ejercicios extra.`:'.');
-  renderLevels();
+  renderLevels();renderTests();
 }
 function render(){renderGrid();renderDay();renderStats()}
 $('reqT').innerHTML=Object.keys(PAPERS).map(p=>{const q=REQ[p];return `<tr><td>${PAPERS[p]}</td><td class="n">${q.max}</td><td class="n">${q.a[0]}</td><td class="n"><b>${q.a[1]}</b></td><td class="n">${q.a[2]}</td></tr>`}).join('');
@@ -505,7 +550,7 @@ $('addMin').value=CAT[$('addSel').value].m;
 $('addSel').addEventListener('change',()=>{$('addMin').value=CAT[$('addSel').value].m});
 let lastRm=null;
 $('addf').addEventListener('submit',e=>{e.preventDefault();const c=$('addSel').value;if(!CAT[c])return;const m=Math.max(1,Math.min(600,parseInt($('addMin').value,10)||CAT[c].m));
-  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);(st.extra[sel]=st.extra[sel]||[]).push({id,c,m});persist();render();
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);(st.extra[sel]=st.extra[sel]||[]).push({id,c,m});const tn=normT($('addTest').value);if(tn&&CAT[c].sc.length)st.test['x'+id]=tn;persist();render();
   $('addMsg').textContent=CAT[c].sc.length?'Agregado. Si tenés el puntaje, cargalo arriba.':'Agregado.';
   const inp=document.querySelector(`[data-k="x${id}#0"]`);if(inp)inp.focus()});
 $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const id=b.dataset.rm,l=st.extra[sel]||[],i=l.findIndex(x=>x.id===id);if(i<0)return;
@@ -521,6 +566,7 @@ $('tasks').addEventListener('input',e=>{const t=e.target;
   if(t.dataset.fbt){const k=t.dataset.fbt,f=st.fb[k]||{r:'',t:''};f.t=t.value.slice(0,500);if(f.r||f.t)st.fb[k]=f;else delete st.fb[k];persist();renderStats()}});
 $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;const k=b.dataset.fb,f=st.fb[k]||{r:'',t:''};f.r=f.r===b.dataset.r?'':b.dataset.r;if(f.r||f.t)st.fb[k]=f;else delete st.fb[k];
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===f.r)));persist();renderStats()});
+$('tasks').addEventListener('change',e=>{const k=e.target.dataset.test;if(!k)return;const n=normT(e.target.value);e.target.value=n;if(n)st.test[k]=n;else delete st.test[k];persist();renderStats()});
 $('note').addEventListener('input',e=>{const v=e.target.value.slice(0,2000);if(v)st.note[sel]=v;else delete st.note[sel];persist()});
 
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -536,8 +582,8 @@ render();
   ref.onSnapshot(snap=>{
     if(!snap.metadata.fromCache)clearTimeout(to);
     const d=snap.data();
-    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length+Object.keys(st.min).length+Object.keys(st.fb).length;
-    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length+Object.keys(d.min||{}).length+Object.keys(d.fb||{}).length:0;
+    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length+Object.keys(st.min).length+Object.keys(st.fb).length+Object.keys(st.test).length;
+    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length+Object.keys(d.min||{}).length+Object.keys(d.fb||{}).length+Object.keys(d.test||{}).length:0;
       if(!remote){if(local){dirty=true;flush()}else status('Listo para empezar. Tu progreso se guarda solo.');return}}
     if(d&&!dirty&&!saving){st=clean(d);try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
       const f=document.activeElement;if(f&&f.dataset&&f.dataset.k)renderStats();else render();
