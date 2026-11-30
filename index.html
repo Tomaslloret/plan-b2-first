@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Plan B2 First</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: one student's 15-day study plan
+   IDEA a pencil exam answer sheet: each day you fill a lozenge per paper, then the score report tells your level
+   PICTURE the 15-day x 5-paper answer grid ending at the exam column; below, a Cambridge-scale strip per paper
+   COLOUR white paper, graphite fills, magenta answer-sheet print, green for B2 and above
+   TYPE Archivo 800 + Inter
+   LAYOUT title + figures, sheet full width, day tasks left / minutes right, level cards, weak/strong parts; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141216);--paper:light-dark(#fdf0f3,#211a1f);--print:light-dark(#c2174a,#ff7d9c);--ink:light-dark(#1b1a1c,#efeae8);--muted:light-dark(#5d585c,#aaa2a7);--line:light-dark(#efc2ce,#4b3541);--fill:light-dark(#2b2a2e,#ece7e4);--ok:light-dark(#127a46,#5fd39a);--okbg:light-dark(#d6f0e1,#1d3a2b);--b1:light-dark(#f7d5de,#4a2733);--card:light-dark(#ffffff,#1b171b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:14em}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+h3{font-size:18px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.sub{color:var(--muted);margin:10px 0 0;max-width:42em}
+.figs{display:grid;grid-template-columns:repeat(3,auto);gap:12px 28px}
+.fig b{display:block;font:800 clamp(28px,4vw,44px)/1 Archivo,sans-serif;color:var(--print);white-space:nowrap}
+.fig span{font-size:14px;color:var(--muted)}
+.sheet{background:var(--paper);border:1.5px solid var(--print);border-radius:10px;padding:14px clamp(8px,2vw,20px) 12px}
+.sheet-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--print);font-size:14px;font-weight:600;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:auto repeat(16,minmax(0,1fr));align-items:center;row-gap:6px}
+.lab{color:var(--print);font-size:14px;font-weight:600;padding-right:10px;white-space:nowrap}
+.dh{text-align:center;color:var(--print);font-size:13px;line-height:1.15;padding:4px 0;border-radius:6px;cursor:pointer;background:none;border:0;font-family:inherit}
+.dh b{display:block;font-size:15px;color:var(--ink)}
+.col{display:flex;justify-content:center;cursor:pointer;padding:3px 0}
+.sel{background:color-mix(in srgb,var(--print) 13%,transparent)}
+.bub{width:min(26px,78%);height:15px;border:1.5px solid var(--print);border-radius:8px;display:block}
+.bub.half{background:repeating-linear-gradient(135deg,var(--fill) 0 2px,transparent 2px 5px)}
+.bub.full{background:var(--fill);border-color:var(--fill)}
+.bub.none{border:0;height:4px;width:4px;background:var(--line);border-radius:50%}
+.clsdot{display:block;width:6px;height:6px;border-radius:50%;background:var(--print);margin:2px auto 0}
+.exam{grid-row:1/span 5;grid-column:17;align-self:stretch;background:var(--print);color:var(--bg);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 13px/1.1 Archivo,sans-serif;margin-left:4px;padding:6px 2px}
+.exam b{font-size:20px}
+.today b{color:var(--print)!important;text-decoration:underline;text-underline-offset:3px}
+.doneday b{color:var(--ok)!important}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .bub{width:22px;height:12px}
+.main{display:grid;gap:28px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.meta{color:var(--muted);font-size:15px;margin:6px 0 14px}
+.nav{display:flex;gap:8px}
+button.nb{min-width:44px;height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:18px;cursor:pointer}
+button.nb:hover{border-color:var(--print)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--print);outline-offset:2px}
+.tasks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.task input[type=checkbox]{appearance:none;width:30px;height:20px;border:1.5px solid var(--print);border-radius:10px;margin:2px 0 0;cursor:pointer}
+.task input[type=checkbox]:checked{background:var(--fill);border-color:var(--fill)}
+.task .t{font-weight:600}
+.task.ok .t{color:var(--muted);text-decoration:line-through}
+.task .m{font-size:14px;color:var(--muted);white-space:nowrap}
+.task .d{grid-column:2/4;color:var(--muted);font-size:15px;margin:0}
+.chip{font-size:13px;color:var(--print);font-weight:600}
+.score{grid-column:2/4;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:14px;color:var(--muted);background:var(--paper);border-radius:8px;padding:8px 10px}
+.score label{font-weight:600;color:var(--ink)}
+.score input{font:16px Inter,sans-serif;width:4.6em;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.score output{font-weight:600;white-space:nowrap}
+.lv-B2,.lv-C1{color:var(--ok)}
+.lv-B1,.lv-lo{color:var(--print)}
+textarea{width:100%;min-height:76px;font:16px/1.45 Inter,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+label.nl{display:block;font-weight:600;margin:20px 0 6px}
+.panel{border:1.5px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.panel+.panel{margin-top:16px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:12px}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fill)}
+.bar u{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--print)}
+.num{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:15px;margin:10px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{min-height:44px;padding:0 14px;border:1.5px solid var(--print);background:var(--card);color:var(--print);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--paper)}
+.status{font-size:13px;color:var(--muted);margin-top:12px}
+.lvband{border-top:1.5px solid var(--print)}
+.lvhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-bottom:20px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#parts .row{grid-template-columns:11em minmax(0,1fr) auto}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.card.all{background:var(--paper);border-color:var(--print)}
+.est{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.est b{font:800 40px/1 Archivo,sans-serif}
+.est span{font-weight:600}
+.strip{position:relative;height:14px;border-radius:4px;display:flex;overflow:visible}
+.strip i{display:block;height:100%}
+.strip .mk{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.ticks{position:relative;height:16px;font-size:12px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.need{font-size:14px;color:var(--muted);margin:0}
+.spark{position:relative;height:44px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 6px}
+.spark .t160{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ok)}
+.spark .dot{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;background:var(--fill);border:2px solid var(--card)}
+.sparkl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.verdict{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:28px;align-items:stretch}
+.verdict p{margin:0 0 10px}
+.big{font-size:18px}
+.guide{background:var(--paper);border-top:1.5px solid var(--print)}
+.cols{display:grid;gap:28px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.cols ul{padding-left:1.1em;margin:8px 0 0}
+.cols li{margin-bottom:6px}
+.cols p{margin:8px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px;background:var(--card)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--print)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--print)}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main,.verdict{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.lab{font-size:12px;padding-right:6px}.dh{font-size:11px}.dh b{font-size:13px}.bub{height:12px}.exam{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row;gap:4px;padding:4px 3px}.exam b{font-size:13px}.figs{gap:10px 18px}.row{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}.cards{grid-template-columns:minmax(0,1fr)}#parts .row{grid-template-columns:8em minmax(0,1fr) auto}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Mi plan para el B2 First for Schools</h1>
+      <p class="sub">Del 30 de noviembre al 14 de diciembre. Cada día se enfoca en una o dos habilidades. Tildá cada tarea y cargá tus puntajes: la página calcula tu nivel en cada parte con las tablas de Cambridge.</p>
+    </div>
+    <div class="figs">
+      <div class="fig"><b id="fDays">–</b><span>días al examen</span></div>
+      <div class="fig"><b id="fAll">–</b><span>nivel estimado</span></div>
+      <div class="fig"><b id="fTasks">–</b><span>tareas hechas</span></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-h"><span>Hoja de práctica · tocá un día para ver sus tareas</span><span id="pct"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><i class="bub full"></i>completo</span>
+      <span><i class="bub half"></i>empezado</span>
+      <span><i class="bub"></i>pendiente</span>
+      <span><i class="clsdot" style="margin:0"></i>día con clase de inglés: el único con Speaking</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+  <div>
+    <div class="dayhead">
+      <div><h2 id="dTitle"></h2><p class="meta" id="dMeta"></p></div>
+      <div class="nav"><button class="nb" id="prev" aria-label="Día anterior">‹</button><button class="nb" id="next" aria-label="Día siguiente">›</button></div>
+    </div>
+    <ul class="tasks" id="tasks"></ul>
+    <label class="nl" for="note">¿Qué te costó hoy? ¿Qué palabras o errores querés recordar?</label>
+    <textarea id="note" placeholder="Ej.: confundí 'make' y 'do' en Parte 1; en Listening Parte 3 me perdí con los distractores."></textarea>
+  </div>
+  <aside>
+    <div class="panel">
+      <h3>Minutos por habilidad</h3>
+      <div id="skills"></div>
+      <p class="empty" id="minTot"></p>
+    </div>
+    <div class="panel" id="xfer" hidden>
+      <h3>Llevar tu progreso a otro dispositivo</h3>
+      <p class="empty">Acá el progreso se guarda en este navegador. Para seguir en otro lado, copiá tu código y pegalo allá.</p>
+      <div class="btns"><button class="btn" id="cp">Copiar mi código</button><button class="btn" id="ld">Cargar código pegado</button></div>
+      <textarea id="imp" placeholder="Pegá acá el código de otro dispositivo"></textarea>
+      <p class="empty" id="xmsg"></p>
+    </div>
+    <p class="status" id="status">Cargando tu progreso…</p>
+  </aside>
+</div></section>
+
+<section class="band lvband"><div class="wrap">
+  <div class="lvhead">
+    <div>
+      <h2>Mi nivel en cada parte</h2>
+      <p class="sub">Promedio de tus últimos 3 puntajes de cada parte, pasado a la escala Cambridge. Para aprobar con B2 necesitás 160.</p>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <div class="verdict">
+    <div class="panel">
+      <h3>En qué estoy mejor y en qué peor</h3>
+      <div id="verdict" style="margin-top:10px"></div>
+    </div>
+    <div class="panel">
+      <h3>Cada parte del examen, de la más floja a la mejor</h3>
+      <div id="parts"></div>
+      <p class="empty">La rayita roja marca el porcentaje que necesitás para 160 en esa habilidad.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band guide"><div class="wrap">
+  <h2>Cuánto necesitás para aprobar</h2>
+  <p class="sub">Puntos que equivalen a cada nivel en un examen de práctica, según las tablas de conversión de Cambridge para B2 First y First for Schools. Son aproximados: Cambridge ajusta la tabla de cada examen real según su dificultad.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Habilidad</th><th class="n">Máximo</th><th class="n">B1 (140)</th><th class="n">Aprobar B2 (160)</th><th class="n">C1 (180)</th></tr></thead>
+    <tbody id="reqT"></tbody>
+  </table></div>
+  <p class="sub">Tu nota final es el promedio de las cinco habilidades. 160 a 172 es grado C (B2), 173 a 179 grado B (B2), 180 a 190 grado A (te certifican C1). Entre 140 y 159 no aprobás, pero te dan certificado B1. La Parte 1 del Reading &amp; Use of English cuenta para Reading; las Partes 2, 3 y 4 son Use of English.</p>
+  <div class="cols">
+    <div>
+      <h3>El formato</h3>
+      <ul>
+        <li><b>Reading &amp; Use of English</b>: 1 h 15 min, 7 partes. Partes 4, 5 y 6 valen 2 puntos por pregunta.</li>
+        <li><b>Writing</b>: 1 h 20 min, dos textos de 140–190 palabras: un essay obligatorio y uno a elegir (article, email/letter, review o story). Cada uno vale 20.</li>
+        <li><b>Listening</b>: unos 40 min, 4 partes, cada audio se escucha dos veces.</li>
+        <li><b>Speaking</b>: unos 14 min, en pareja, 4 partes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Cómo ponerte nota en Writing y Speaking</h3>
+      <ul>
+        <li><b>Writing (/20)</b>: de 0 a 5 en contenido (respondiste todo), comunicación (tono y tipo de texto), organización (párrafos y conectores) y lenguaje (gramática y vocabulario). Mejor si te lo corrige tu profe o Write &amp; Improve.</li>
+        <li><b>Speaking (/25)</b>: de 0 a 5 en gramática y vocabulario, organización del discurso, pronunciación, interacción y una nota global. Si tu profe te pone nota en clase, pasala a /25.</li>
+        <li>Sé honesto con vos: es mejor ver un 150 ahora que llevarte una sorpresa el 15.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Speaking en clase y checklist de writing</h3>
+      <ul>
+        <li>Aprovechá la clase: pedí hacer Partes 2 y 3 con un compañero y que tu profe te diga una cosa a mejorar.</li>
+        <li>Fotos: compará y especulá (<i>they might be…</i>), no describas.</li>
+        <li>Writing: 140–190 palabras, párrafos claros, registro correcto, conectores variados y 2 o 3 estructuras B2.</li>
+      </ul>
+      <p>Material gratis: los <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/schools/first-for-schools/">exámenes de muestra oficiales</a> y <a href="https://writeandimprove.com/">Write &amp; Improve</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const PAPERS={R:'Reading',U:'Use of English',W:'Writing',L:'Listening',S:'Speaking'};
+const FOC={RU:'Reading & Use of English',W:'Writing',L:'Listening',S:'Speaking'};
+const FSH={RU:'R & UoE',W:'Writing',L:'Listening',S:'Speaking'};
+// raw marks (practice-test conversion) for 140 / 160 / 180, and the paper maximum
+const REQ={R:{max:42,a:[16,24,33]},U:{max:28,a:[11,18,24]},W:{max:40,a:[16,24,34]},L:{max:30,a:[12,18,25]},S:{max:60,a:[24,36,51]}};
+const t=(k,n,m,d,sc)=>({k,n,m,d,sc:sc||[]});
+const WR='Ponete nota /20 (0–5 en contenido, comunicación, organización y lenguaje).';
+const SP='Autoevaluación /25: 0–5 en gramática y vocabulario, discurso, pronunciación, interacción y global.';
+const DAYS=[
+ {date:'2026-11-30',cls:1,foc:['S','RU'],tasks:[
+  t('RU','Parte 1 (opción múltiple)',15,'8 preguntas de vocabulario. Cambridge cuenta esta parte para Reading.',[['R',8,'Reading Parte 1']]),
+  t('RU','Use of English, Parte 2 (open cloze)',15,'Preposiciones, artículos, auxiliares y partes de phrasal verbs.',[['U',8,'UoE Parte 2']]),
+  t('RU','Empezá tu lista de errores',10,'Anotá cada collocation o palabra que fallaste hoy. La vas a usar toda la quincena.'),
+  t('S','Speaking, Parte 1 en clase o grabado',15,'Preguntas personales (colegio, hobbies, planes), 20–30 segundos cada una. '+SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-01',cls:1,foc:['S','W'],tasks:[
+  t('W','Conocé el essay',10,'Leé un essay modelo B2 y marcá: introducción, idea 1, idea 2, tu idea y conclusión.'),
+  t('W','Tu primer essay',35,'140–190 palabras, sin reloj. '+WR,[['W',20,'Essay']]),
+  t('S','Speaking, Parte 2: comparar fotos',15,'1 minuto. Compará y especulá, no describas. '+SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-02',cls:1,foc:['S','L'],tasks:[
+  t('L','Listening, Parte 1',15,'8 audios cortos. Leé las preguntas antes y subrayá palabras clave.',[['L',8,'Listening Parte 1']]),
+  t('L','Listening, Parte 2 (completar oraciones)',15,'La respuesta es la palabra exacta que escuchás. Ojo con la ortografía.',[['L',10,'Listening Parte 2']]),
+  t('L','Listening, Parte 3 (multiple matching)',15,'Cinco personas, ocho opciones. Cuidado con los distractores.',[['L',5,'Listening Parte 3']]),
+  t('S','Speaking, Partes 3 y 4',15,'Discutí el diagrama y después opiná con razón y ejemplo. '+SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-03',cls:0,foc:['RU'],tasks:[
+  t('RU','Use of English, Parte 3 (word formation)',15,'Pensá qué tipo de palabra falta antes de escribirla.',[['U',8,'UoE Parte 3']]),
+  t('RU','Use of English, Parte 4 (key word transformations)',20,'6 oraciones de 2 puntos: aunque no te salga entera, escribí lo que sepas.',[['U',12,'UoE Parte 4']]),
+  t('RU','Reading, Parte 5 (opción múltiple)',20,'6 preguntas de 2 puntos. Buscá la prueba en el texto.',[['R',12,'Reading Parte 5']]),
+  t('RU','Reading, Parte 6 (gapped text)',20,'Fijate en pronombres y conectores que unen las oraciones.',[['R',12,'Reading Parte 6']]),
+  t('RU','Repasá tu lista de errores',10,'En voz alta, con un ejemplo propio para cada una.')]},
+ {date:'2026-12-04',cls:0,foc:['W','L'],tasks:[
+  t('W','Writing Parte 2: article',35,'Título que llame la atención, preguntas al lector, tono cercano. '+WR,[['W',20,'Writing Parte 2']]),
+  t('W','Corregí el essay del martes',10,'Con la checklist de abajo. Reescribí la introducción.'),
+  t('L','Listening, Parte 4 (opción múltiple)',15,'Una entrevista, 7 preguntas.',[['L',7,'Listening Parte 4']]),
+  t('L','Listening, Parte 1',15,'8 audios nuevos.',[['L',8,'Listening Parte 1']]),
+  t('L','Listening, Parte 2',10,'Palabra exacta y ortografía.',[['L',10,'Listening Parte 2']])]},
+ {date:'2026-12-05',cls:0,foc:['RU','L'],tasks:[
+  t('RU','Reading & Use of English completo',75,'Mini simulacro: las 7 partes en 1 h 15 min. Cargá Reading (Partes 1, 5, 6, 7) y Use of English (Partes 2, 3, 4) por separado.',[['R',42,'Reading completo'],['U',28,'UoE completo']]),
+  t('L','Listening completo (4 partes)',40,'Como en el examen, sin pausar.',[['L',30,'Listening completo']])]},
+ {date:'2026-12-06',cls:0,foc:['W'],tasks:[
+  t('W','Essay cronometrado: 40 minutos',40,'Es el tiempo real: 5 planear, 30 escribir, 5 revisar. '+WR,[['W',20,'Essay']]),
+  t('W','Writing Parte 2: email o carta',35,'Respondé todos los puntos de la consigna. '+WR,[['W',20,'Writing Parte 2']]),
+  t('W','Pasá los dos por la checklist',10,'Anotá tus 3 errores más repetidos.')]},
+ {date:'2026-12-07',cls:1,foc:['S','RU'],tasks:[
+  t('RU','Use of English, Parte 4',15,'Repasá pasiva, reported speech, wish y comparativos.',[['U',12,'UoE Parte 4']]),
+  t('RU','Reading, Parte 7 (multiple matching)',15,'Escaneá buscando sinónimos de cada pregunta.',[['R',10,'Reading Parte 7']]),
+  t('RU','Parte 1 con reloj',10,'8 preguntas en 10 minutos.',[['R',8,'Reading Parte 1']]),
+  t('S','Speaking completo',15,'Las 4 partes, en clase con un compañero si se puede. '+SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-08',cls:1,foc:['S','W'],tasks:[
+  t('W','Writing Parte 2: review',35,'Describí, opiná y recomendá. '+WR,[['W',20,'Writing Parte 2']]),
+  t('W','Mejorá el essay del domingo',10,'Reescribí introducción y conclusión.'),
+  t('S','Speaking, Parte 2: fotos nuevas',10,'Respondé también la pregunta de arriba de las fotos. '+SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-09',cls:1,foc:['S','L'],tasks:[
+  t('L','Listening, Partes 1 y 2',15,'Con reloj, sin pausar. Total 18.',[['L',18,'Listening Partes 1 y 2']]),
+  t('L','Listening, Parte 3',15,'Revisá con la transcripción.',[['L',5,'Listening Parte 3']]),
+  t('L','Listening, Parte 4',15,'Una entrevista completa.',[['L',7,'Listening Parte 4']]),
+  t('S','Speaking, Partes 3 y 4',10,SP,[['S',25,'Speaking']])]},
+ {date:'2026-12-10',cls:0,foc:['RU','W'],tasks:[
+  t('RU','Use of English, Partes 2, 3 y 4 con reloj',25,'Compará con el sábado 5.',[['U',28,'UoE completo']]),
+  t('RU','Reading, Partes 5 y 6',25,'Total 24 puntos.',[['R',24,'Reading Partes 5 y 6']]),
+  t('W','Writing Parte 2: story',40,'Cronometrado. Usá la oración inicial y variá los pasados. '+WR,[['W',20,'Writing Parte 2']])]},
+ {date:'2026-12-11',cls:0,foc:['L','W'],tasks:[
+  t('L','Listening completo (4 partes)',40,'Sin pausar. Compará con el sábado 5.',[['L',30,'Listening completo']]),
+  t('L','Revisá tus errores con la transcripción',15,'¿Fue vocabulario, velocidad o un distractor?'),
+  t('W','Planificá 3 essays',15,'Solo el plan, 5 minutos cada uno: tesis, ideas y ejemplos.'),
+  t('W','Corregí tus 3 últimos writings',15,'Anotá los errores que más repetís.')]},
+ {date:'2026-12-12',cls:0,foc:['RU','W'],tasks:[
+  t('RU','Simulacro: Reading & Use of English completo',75,'Las 7 partes en 1 h 15 min. Cargá Reading y Use of English por separado.',[['R',42,'Reading completo'],['U',28,'UoE completo']]),
+  t('W','Simulacro: Writing completo',80,'Essay + Parte 2 en 1 h 20 min. Dos notas /20.',[['W',20,'Essay'],['W',20,'Writing Parte 2']])]},
+ {date:'2026-12-13',cls:0,foc:['L','RU'],tasks:[
+  t('L','Simulacro: Listening completo',40,'El cierre del simulacro.',[['L',30,'Listening completo']]),
+  t('RU','Corregí el Reading & Use of English de ayer',30,'Para cada error, escribí por qué te equivocaste.'),
+  t('RU','Reading, Parte 7',15,'Una más para soltar la mano.',[['R',10,'Reading Parte 7']])]},
+ {date:'2026-12-14',cls:1,foc:['S','RU'],tasks:[
+  t('RU','Repasá tu lista de errores',15,'Collocations, phrasal verbs y estructuras de la Parte 4. Nada nuevo.'),
+  t('RU','Parte 1 relajada',10,'Solo para entrar en ritmo.',[['R',8,'Reading Parte 1']]),
+  t('S','Speaking, Partes 1 y 2 en clase',15,'Presentate con confianza. Después, a descansar: dormí bien y prepará documento, lápiz y goma. '+SP,[['S',25,'Speaking']])]}
+];
+DAYS.forEach((d,i)=>d.tasks.forEach((x,j)=>{x.id=i+'-'+j;x.di=i}));
+const ALL=DAYS.flatMap(d=>d.tasks);
+const SCS=ALL.flatMap(x=>x.sc.map((s,j)=>({key:x.id+'#'+j,p:s[0],max:s[1],part:s[2],di:x.di})));
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MO=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ti=DAYS.findIndex(d=>pd(d.date).getTime()===today.getTime());
+let sel=ti>=0?ti:(today<pd(DAYS[0].date)?0:DAYS.length-1);
+let st={done:{},pts:{},note:{}};
+const LS='planFirst.v2';
+const clean=o=>({done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})}});
+try{const r=localStorage.getItem(LS);if(r)st=clean(JSON.parse(r))}catch(e){}
+
+// raw marks on the full paper -> Cambridge scale (piecewise linear through the published anchors)
+function scale(p,raw){const q=REQ[p],[a,b,c]=q.a;let s;
+  if(raw<a)s=140-(a-raw)*20/(b-a);else if(raw<b)s=140+(raw-a)*20/(b-a);else if(raw<c)s=160+(raw-b)*20/(c-b);else s=180+(raw-c)*10/Math.max(1,q.max-c);
+  return Math.max(100,Math.min(190,s))}
+const lvl=s=>s>=180?['C1','C1']:s>=160?['B2','B2']:s>=140?['B1','B1']:['lo','debajo de B1'];
+const fmtS=s=>s<122?'<122':String(Math.round(s));
+function entries(){return SCS.filter(e=>typeof st.pts[e.key]==='number').map(e=>{const pct=st.pts[e.key]/e.max;return{...e,v:st.pts[e.key],pct,s:scale(e.p,pct*REQ[e.p].max)}})}
+function paperEst(es,p){const l=es.filter(e=>e.p===p);if(!l.length)return null;const last=l.slice(-3);
+  return{s:last.reduce((a,e)=>a+e.s,0)/last.length,pct:last.reduce((a,e)=>a+e.pct,0)/last.length,list:l}}
+
+function dayState(d,k){const ts=d.tasks.filter(x=>x.k===k);if(!ts.length)return'none';const n=ts.filter(x=>st.done[x.id]).length;return n===ts.length?'full':n?'half':''}
+function renderGrid(){
+  let h='<span></span>';
+  DAYS.forEach((d,i)=>{const dt=pd(d.date);const all=d.tasks.every(x=>st.done[x.id]);const cls=(i===sel?' sel':'')+(i===ti?' today':'')+(all?' doneday':'');
+    h+=`<button class="dh${cls}" data-i="${i}" aria-label="${WD[dt.getDay()]} ${dt.getDate()}">${WD[dt.getDay()][0].toUpperCase()}<b>${dt.getDate()}</b><i class="clsdot" style="${d.cls?'':'visibility:hidden'}"></i></button>`});
+  h+='<div class="exam">Mar<b>15</b>EXAMEN</div>';
+  Object.keys(FOC).forEach(k=>{h+=`<span class="lab">${FSH[k]}</span>`;DAYS.forEach((d,i)=>{h+=`<span class="col${i===sel?' sel':''}" data-i="${i}"><i class="bub ${dayState(d,k)}"></i></span>`})});
+  $('grid').innerHTML=h;
+}
+function scoreOut(e){const v=st.pts[e.key];if(typeof v!=='number')return'';const s=scale(e.p,v/e.max*REQ[e.p].max),L=lvl(s);return `≈ <span class="lv-${L[0]}">${fmtS(s)} · ${L[1]}</span>`}
+function renderDay(){
+  const d=DAYS[sel],dt=pd(d.date),mins=d.tasks.reduce((a,x)=>a+x.m,0),done=d.tasks.filter(x=>st.done[x.id]).reduce((a,x)=>a+x.m,0);
+  $('dTitle').textContent=`${WD[dt.getDay()][0].toUpperCase()+WD[dt.getDay()].slice(1)} ${dt.getDate()} de ${MO[dt.getMonth()]} · ${d.foc.map(k=>FOC[k]).join(' + ')}`;
+  $('dMeta').textContent=`${d.cls?'Día con clase de inglés · ':''}${mins} min planeados · ${done} hechos`+(sel===ti?' · hoy':'');
+  $('tasks').innerHTML=d.tasks.map(x=>`<li class="task${st.done[x.id]?' ok':''}"><input type="checkbox" id="c${x.id}" data-id="${x.id}" ${st.done[x.id]?'checked':''}><label for="c${x.id}"><span class="chip">${FOC[x.k]}</span><br><span class="t">${esc(x.n)}</span></label><span class="m">${x.m} min</span><p class="d">${esc(x.d)}</p>${x.sc.map((s,j)=>{const e=SCS.find(z=>z.key===x.id+'#'+j);const v=st.pts[e.key];return `<div class="score"><label for="p${e.key}">${s.length&&x.sc.length>1?PAPERS[s[0]]+(s[0]==='W'?(j?' Parte 2':' essay'):''):'Puntaje'}</label><input type="number" inputmode="decimal" min="0" max="${e.max}" step="1" id="p${e.key}" data-k="${e.key}" value="${typeof v==='number'?v:''}"><span>/ ${e.max}</span><output id="o${e.key}">${scoreOut(e)}</output></div>`}).join('')}</li>`).join('');
+  if(document.activeElement!==$('note'))$('note').value=st.note[sel]||'';
+  $('prev').disabled=sel===0;$('next').disabled=sel===DAYS.length-1;
+}
+function strip(s){const P=v=>(v-122)/(190-122)*100;
+  return `<div class="strip" aria-hidden="true"><i style="width:${P(140)}%;background:var(--paper)"></i><i style="width:${P(160)-P(140)}%;background:var(--b1)"></i><i style="width:${P(180)-P(160)}%;background:var(--okbg)"></i><i style="width:${100-P(180)}%;background:var(--ok)"></i>${s!=null?`<span class="mk" style="left:${Math.max(0,Math.min(100,P(s)))}%"></span>`:''}</div><div class="ticks"><span style="left:${P(140)}%">140</span><span style="left:${P(160)}%">160</span><span style="left:${P(180)}%">180</span></div>`}
+function spark(l){if(l.length<1)return'';const P=v=>(Math.max(120,Math.min(190,v))-120)/70*100,n=l.length;
+  return `<div class="spark" aria-hidden="true"><span class="t160" style="bottom:${P(160)}%"></span>${l.map((e,i)=>`<span class="dot" style="left:${n>1?i/(n-1)*100:50}%;bottom:${P(e.s)}%"></span>`).join('')}</div><div class="sparkl"><span>${n} ${n>1?'intentos':'intento'}</span><span>${n>1?`primero ${fmtS(l[0].s)} → último ${fmtS(l[n-1].s)}`:''}</span></div>`}
+function renderLevels(){
+  const es=entries();const ests={};Object.keys(PAPERS).forEach(p=>ests[p]=paperEst(es,p));
+  const have=Object.keys(PAPERS).filter(p=>ests[p]);
+  const overall=have.length===5?have.reduce((a,p)=>a+ests[p].s,0)/5:null;
+  const grade=s=>s>=180?'grado A · C1':s>=173?'grado B · B2':s>=160?'grado C · B2':s>=140?'B1, no aprueba':'debajo de B1';
+  let h=Object.keys(PAPERS).map(p=>{const e=ests[p],q=REQ[p];const L=e?lvl(e.s):null;
+    const need=e?Math.max(0,Math.ceil(q.a[1]-e.pct*q.max)):null;
+    return `<div class="card"><h3>${PAPERS[p]}</h3><div class="est">${e?`<b class="lv-${L[0]}">${fmtS(e.s)}</b><span class="lv-${L[0]}">${L[1]}</span>`:'<b style="color:var(--line)">–</b><span class="num">sin puntajes todavía</span>'}</div>${strip(e?e.s:null)}<p class="need">Para 160 necesitás <b>${q.a[1]} de ${q.max}</b> (${Math.round(q.a[1]/q.max*100)}%).${e?(need>0?` Hoy rendirías unos ${Math.round(e.pct*q.max)}: te ${need>1?'faltan':'falta'} ${need} ${p==='W'||p==='S'?(need>1?'puntos':'punto'):(need>1?'respuestas o puntos':'respuesta o punto')}.`:' Hoy ya estarías aprobando esta parte.'):''}</p>${e?spark(e.list):''}</div>`}).join('');
+  h+=`<div class="card all"><h3>Nota final estimada</h3><div class="est">${overall!=null?`<b class="lv-${lvl(overall)[0]}">${Math.round(overall)}</b><span class="lv-${lvl(overall)[0]}">${grade(overall)}</span>`:'<b style="color:var(--line)">–</b>'}</div>${strip(overall)}<p class="need">${overall!=null?'Promedio de las cinco habilidades, igual que en el examen.':`Aparece cuando tengas puntajes de las cinco. Te falta${5-have.length>1?'n':''}: ${Object.keys(PAPERS).filter(p=>!ests[p]).map(p=>PAPERS[p]).join(', ')}.`}</p></div>`;
+  $('cards').innerHTML=h;
+  $('fAll').textContent=overall!=null?Math.round(overall):(have.length?`${have.length}/5`:'–');
+  $('fAll').nextElementSibling.textContent=overall!=null?'nivel estimado':(have.length?'habilidades con nota':'nivel estimado');
+  // verdict
+  if(!have.length){$('verdict').innerHTML='<p class="empty">Cuando cargues tus primeros puntajes vas a ver acá tu parte más fuerte, la más floja y qué te conviene priorizar. Hoy podés cargar Parte 1, Use of English Parte 2 y Speaking.</p>'}
+  else{const srt=have.slice().sort((a,b)=>ests[a].s-ests[b].s);const lo=srt[0],hi=srt[srt.length-1];const below=srt.filter(p=>ests[p].s<160);
+    let v='';
+    if(have.length>1)v+=`<p class="big">Lo mejor: <b class="lv-${lvl(ests[hi].s)[0]}">${PAPERS[hi]} (${fmtS(ests[hi].s)})</b>. Lo más flojo: <b class="lv-${lvl(ests[lo].s)[0]}">${PAPERS[lo]} (${fmtS(ests[lo].s)})</b>.</p>`;
+    else v+=`<p class="big">Por ahora solo tenés nota de ${PAPERS[lo]}: <b class="lv-${lvl(ests[lo].s)[0]}">${fmtS(ests[lo].s)}</b>.</p>`;
+    v+=below.length?`<p>Por debajo de 160: ${below.map(p=>PAPERS[p]).join(', ')}. Cuando te sobre tiempo, sumale práctica a ${PAPERS[lo]}.</p>`:'<p>Todas tus habilidades con nota están en 160 o más. Mantené el ritmo.</p>';
+    if(overall!=null&&overall>=160&&below.length)v+=`<p>Ojo: tu promedio aprueba aunque alguna parte esté baja. Las partes fuertes compensan a las flojas, pero cuanto más parejo, más seguro.</p>`;
+    $('verdict').innerHTML=v}
+  // parts table
+  const g={};es.forEach(e=>{(g[e.part]=g[e.part]||{p:e.p,n:0,sum:0}).n++;g[e.part].sum+=e.pct});
+  const rows=Object.entries(g).map(([k,o])=>({k,p:o.p,n:o.n,pct:o.sum/o.n})).sort((a,b)=>a.pct-b.pct);
+  $('parts').innerHTML=rows.length?rows.map(r=>{const tgt=REQ[r.p].a[1]/REQ[r.p].max;return `<div class="row"><span>${esc(r.k)}</span><span class="bar"><i style="width:${r.pct*100}%;background:${r.pct>=tgt?'var(--ok)':'var(--print)'}"></i><u style="left:${tgt*100}%"></u></span><span class="num">${Math.round(r.pct*100)}% · ${r.n}×</span></div>`}).join(''):'<p class="empty">Todavía no hay puntajes cargados.</p>';
+}
+function renderStats(){
+  const tot=ALL.reduce((a,x)=>a+x.m,0),dm=ALL.filter(x=>st.done[x.id]).reduce((a,x)=>a+x.m,0),dn=ALL.filter(x=>st.done[x.id]).length;
+  const left=Math.round((pd('2026-12-15')-today)/864e5);
+  $('fDays').textContent=left>0?left:(left===0?'¡Hoy!':'✓');
+  $('fTasks').textContent=`${dn}/${ALL.length}`;
+  $('pct').textContent=`${Math.round(dm/tot*100)}% del plan`;
+  $('skills').innerHTML=Object.keys(FOC).map(k=>{const ts=ALL.filter(x=>x.k===k),a=ts.reduce((s,x)=>s+x.m,0),b=ts.filter(x=>st.done[x.id]).reduce((s,x)=>s+x.m,0);
+    return `<div class="row"><span>${FSH[k]}</span><span class="bar"><i style="width:${a?b/a*100:0}%"></i></span><span class="num">${b}/${a} min</span></div>`}).join('');
+  $('minTot').textContent=`${dm} de ${tot} minutos hechos.`;
+  renderLevels();
+}
+function render(){renderGrid();renderDay();renderStats()}
+$('reqT').innerHTML=Object.keys(PAPERS).map(p=>{const q=REQ[p];return `<tr><td>${PAPERS[p]}</td><td class="n">${q.max}</td><td class="n">${q.a[0]}</td><td class="n"><b>${q.a[1]}</b></td><td class="n">${q.a[2]}</td></tr>`}).join('');
+
+let ref=null,saving=false,again=false,dirty=false,timer=null;
+const status=s=>{$('status').textContent=s};
+function persist(){try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
+  if(ref){dirty=true;clearTimeout(timer);timer=setTimeout(flush,700)}}
+async function flush(){timer=null;if(saving){again=true;return}saving=true;
+  try{await ref.set({...clean(st),updated:Date.now()});dirty=again||timer!==null;status('Progreso guardado. Lo ves igual desde cualquier dispositivo.')}
+  catch(e){status('No se pudo guardar en la nube; quedó guardado en este navegador.')}
+  saving=false;if(again){again=false;flush()}}
+
+$('grid').addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(el){sel=+el.dataset.i;render()}});
+$('prev').onclick=()=>{if(sel>0){sel--;render()}};
+$('next').onclick=()=>{if(sel<DAYS.length-1){sel++;render()}};
+$('tasks').addEventListener('change',e=>{const id=e.target.dataset.id;if(id){if(e.target.checked)st.done[id]=true;else delete st.done[id];persist();render()}});
+$('tasks').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const sc=SCS.find(z=>z.key===k);const raw=e.target.value.replace(',','.');const v=parseFloat(raw);
+  if(raw===''||isNaN(v))delete st.pts[k];else st.pts[k]=Math.max(0,Math.min(sc.max,v));
+  $('o'+k).innerHTML=scoreOut(sc);persist();renderStats()});
+$('note').addEventListener('input',e=>{const v=e.target.value.slice(0,2000);if(v)st.note[sel]=v;else delete st.note[sel];persist()});
+
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+$('cp').onclick=async()=>{const c=enc(clean(st));$('imp').value=c;try{await navigator.clipboard.writeText(c);$('xmsg').textContent='Código copiado. Pegalo en el otro dispositivo y tocá "Cargar código pegado".'}catch(e){$('imp').select();$('xmsg').textContent='No pude copiarlo solo: el código está seleccionado arriba, copialo a mano.'}};
+$('ld').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(!o||typeof o!=='object'||!o.done)throw 0;st=clean(o);persist();render();$('imp').value='';$('xmsg').textContent='Listo: cargué el progreso del otro dispositivo.'}catch(e){$('xmsg').textContent='Ese código no es válido. Copialo completo y probá de nuevo.'}};
+render();
+(async()=>{
+  let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
+  if(!db){status('Tu progreso se guarda en este navegador.');$('xfer').hidden=false;return}
+  ref=db.doc('progress/main');
+  const to=setTimeout(()=>status('Todavía no pude conectar con el guardado; mientras tanto queda en este navegador.'),10000);
+  let first=true;
+  ref.onSnapshot(snap=>{
+    if(!snap.metadata.fromCache)clearTimeout(to);
+    const d=snap.data();
+    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length;
+    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length:0;
+      if(!remote){if(local){dirty=true;flush()}else status('Listo para empezar. Tu progreso se guarda solo.');return}}
+    if(d&&!dirty&&!saving){st=clean(d);try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
+      const f=document.activeElement;if(f&&f.dataset&&f.dataset.k)renderStats();else render();
+      if(!snap.metadata.fromCache)status('Progreso guardado. Lo ves igual desde cualquier dispositivo.')}
+  },e=>{clearTimeout(to);ref=null;status('No se pudo conectar con el guardado; tu progreso queda en este navegador.')});
+})();
+}
+</script>
+
+</body>
+</html>
