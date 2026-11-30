@@ -97,6 +97,22 @@ label.nl{display:block;font-weight:600;margin:20px 0 6px}
 .task.extra{background:linear-gradient(var(--paper),var(--paper)) left/4px 100% no-repeat;padding-left:10px}
 .xmark{width:30px;height:20px;border-radius:10px;background:var(--fill);margin-top:2px}
 button.link{background:none;border:0;padding:0;color:var(--print);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.mi{width:4.2em;font:15px Inter,sans-serif;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:right}
+.fb{grid-column:2/4;display:flex;flex-direction:column;gap:8px;background:var(--paper);border-radius:8px;padding:10px}
+.fbl{font-size:14px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true].r-bien{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.seg button[aria-pressed=true].r-regular{background:var(--fill);border-color:var(--fill);color:var(--bg)}
+.seg button[aria-pressed=true].r-mal{background:var(--print);border-color:var(--print);color:var(--bg)}
+.fbt{min-height:0;font-size:16px}
+details.opt{grid-column:2/4;font-size:14px;color:var(--muted)}
+details.opt summary{cursor:pointer;padding:4px 0}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tally b{display:block;font:800 40px/1 Archivo,sans-serif}
+.tally span{font-size:14px;font-weight:600}
+.corr{margin:6px 0 0;padding-left:1.1em;font-size:14px}
+.corr li{margin-bottom:4px}
 .status{font-size:13px;color:var(--muted);margin-top:12px}
 .lvband{border-top:1.5px solid var(--print)}
 .lvhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-bottom:20px}
@@ -239,7 +255,7 @@ a{color:var(--print)}
       <h3>Cómo ponerte nota en Writing y Speaking</h3>
       <ul>
         <li><b>Writing (/20)</b>: de 0 a 5 en contenido (respondiste todo), comunicación (tono y tipo de texto), organización (párrafos y conectores) y lenguaje (gramática y vocabulario). Mejor si te lo corrige tu profe o Write &amp; Improve.</li>
-        <li><b>Speaking (/25)</b>: de 0 a 5 en gramática y vocabulario, organización del discurso, pronunciación, interacción y una nota global. Si tu profe te pone nota en clase, pasala a /25.</li>
+        <li><b>Speaking</b>: no hace falta puntaje. Marcá si te fue bien, más o menos o a mejorar, y anotá lo que te corrigió tu profe. Si algún día querés ponerle nota, hay un casillero opcional (/25).</li>
         <li>Sé honesto con vos: es mejor ver un 150 ahora que llevarte una sorpresa el 15.</li>
       </ul>
     </div>
@@ -264,7 +280,7 @@ const FSH={RU:'R & UoE',W:'Writing',L:'Listening',S:'Speaking'};
 const REQ={R:{max:42,a:[16,24,33]},U:{max:28,a:[11,18,24]},W:{max:40,a:[16,24,34]},L:{max:30,a:[12,18,25]},S:{max:60,a:[24,36,51]}};
 const t=(k,n,m,d,sc)=>({k,n,m,d,sc:sc||[]});
 const WR='Ponete nota /20 (0–5 en contenido, comunicación, organización y lenguaje).';
-const SP='Autoevaluación /25: 0–5 en gramática y vocabulario, discurso, pronunciación, interacción y global.';
+const SP='Después anotá cómo te fue y qué te corrigió tu profe.';
 const DAYS=[
  {date:'2026-11-30',cls:1,foc:['S','RU'],tasks:[
   t('RU','Parte 1 (opción múltiple)',15,'8 preguntas de vocabulario. Cambridge cuenta esta parte para Reading.',[['R',8,'Reading Parte 1']]),
@@ -368,10 +384,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const ti=DAYS.findIndex(d=>pd(d.date).getTime()===today.getTime());
 let sel=ti>=0?ti:(today<pd(DAYS[0].date)?0:DAYS.length-1);
-let st={done:{},pts:{},note:{},extra:{}};
+let st={done:{},pts:{},note:{},extra:{},min:{},fb:{}};
 const LS='planFirst.v2';
 const clean=o=>{const x={};const ex=o&&o.extra||{};Object.keys(ex).forEach(k=>{if(Array.isArray(ex[k])&&ex[k].length)x[k]=ex[k].filter(e=>e&&CAT[e.c]).map(e=>({id:String(e.id),c:e.c,m:Math.max(0,Math.min(600,+e.m||0))}))});
-  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x}};
+  const mn={};Object.entries(o&&o.min||{}).forEach(([k,v])=>{if(typeof v==='number'&&v>=0)mn[k]=Math.min(600,v)});
+  const fb={};Object.entries(o&&o.fb||{}).forEach(([k,v])=>{if(v&&typeof v==='object'){const r=['bien','regular','mal'].includes(v.r)?v.r:'';const t=typeof v.t==='string'?v.t.slice(0,500):'';if(r||t)fb[k]={r,t}}});
+  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x,min:mn,fb}};
 try{const r=localStorage.getItem(LS);if(r)st=clean(JSON.parse(r))}catch(e){}
 
 // raw marks on the full paper -> Cambridge scale (piecewise linear through the published anchors)
@@ -381,6 +399,7 @@ function scale(p,raw){const q=REQ[p],[a,b,c]=q.a;let s;
 const lvl=s=>s>=180?['C1','C1']:s>=160?['B2','B2']:s>=140?['B1','B1']:['lo','debajo de B1'];
 const fmtS=s=>s<122?'<122':String(Math.round(s));
 const exList=i=>(st.extra[i]||[]);
+const mins=x=>typeof st.min[x.id]==='number'?st.min[x.id]:x.m;
 function allSC(){const xs=[];DAYS.forEach((d,i)=>exList(i).forEach(e=>CAT[e.c].sc.forEach((s,j)=>xs.push({key:'x'+e.id+'#'+j,p:s[0],max:s[1],part:s[2],di:i,x:1}))));
   return SCS.concat(xs).map((e,n)=>({...e,n})).sort((a,b)=>a.di-b.di||(a.x||0)-(b.x||0)||a.n-b.n)}
 function entries(){return allSC().filter(e=>typeof st.pts[e.key]==='number').map(e=>{const pct=st.pts[e.key]/e.max;return{...e,v:st.pts[e.key],pct,s:scale(e.p,pct*REQ[e.p].max)}})}
@@ -397,15 +416,21 @@ function renderGrid(){
   $('grid').innerHTML=h;
 }
 function scoreOut(e){const v=st.pts[e.key];if(typeof v!=='number')return'';const s=scale(e.p,v/e.max*REQ[e.p].max),L=lvl(s);return `≈ <span class="lv-${L[0]}">${fmtS(s)} · ${L[1]}</span>`}
+function renderMeta(){const d=DAYS[sel],ex=exList(sel),xm=ex.reduce((a,e)=>a+e.m,0),plan=d.tasks.reduce((a,x)=>a+x.m,0),done=d.tasks.filter(x=>st.done[x.id]).reduce((a,x)=>a+mins(x),0);
+  $('dMeta').textContent=`${d.cls?'Día con clase de inglés · ':''}${plan} min planeados · ${done} hechos`+(ex.length?` · ${ex.length} extra (${xm} min)`:'')+(sel===ti?' · hoy':'')}
+const FBR=[['bien','Bien'],['regular','Más o menos'],['mal','A mejorar']];
 function renderDay(){
-  const d=DAYS[sel],dt=pd(d.date),mins=d.tasks.reduce((a,x)=>a+x.m,0),done=d.tasks.filter(x=>st.done[x.id]).reduce((a,x)=>a+x.m,0);
+  const d=DAYS[sel],dt=pd(d.date),ex=exList(sel);
   $('dTitle').textContent=`${WD[dt.getDay()][0].toUpperCase()+WD[dt.getDay()].slice(1)} ${dt.getDate()} de ${MO[dt.getMonth()]} · ${d.foc.map(k=>FOC[k]).join(' + ')}`;
-  $('dMeta').textContent=`${d.cls?'Día con clase de inglés · ':''}${mins} min planeados · ${done} hechos`+(sel===ti?' · hoy':'');
-  const ex=exList(sel),xm=ex.reduce((a,e)=>a+e.m,0);
   const scoreRows=(pre,sc)=>sc.map((s,j)=>{const e={key:pre+'#'+j,p:s[0],max:s[1]};const v=st.pts[e.key];return `<div class="score"><label for="p${e.key}">${sc.length>1?PAPERS[s[0]]+(s[0]==='W'?(j?' Parte 2':' essay'):''):'Puntaje'}</label><input type="number" inputmode="decimal" min="0" max="${e.max}" step="1" id="p${e.key}" data-k="${e.key}" data-max="${e.max}" data-p="${e.p}" value="${typeof v==='number'?v:''}"><span>/ ${e.max}</span><output id="o${e.key}">${scoreOut(e)}</output></div>`}).join('');
-  $('tasks').innerHTML=d.tasks.map(x=>`<li class="task${st.done[x.id]?' ok':''}"><input type="checkbox" id="c${x.id}" data-id="${x.id}" ${st.done[x.id]?'checked':''}><label for="c${x.id}"><span class="chip">${FOC[x.k]}</span><br><span class="t">${esc(x.n)}</span></label><span class="m">${x.m} min</span><p class="d">${esc(x.d)}</p>${scoreRows(x.id,x.sc)}</li>`).join('')
-   +ex.map(e=>{const c=CAT[e.c];return `<li class="task extra"><span class="xmark" aria-hidden="true"></span><span><span class="chip">Extra · ${FOC[c.k]}</span><br><span class="t">${esc(c.n)}</span></span><span class="m">${e.m} min</span><p class="d"><button type="button" class="link" data-rm="${esc(e.id)}">Quitar</button></p>${scoreRows('x'+e.id,c.sc)}</li>`}).join('');
-  $('dMeta').textContent=`${d.cls?'Día con clase de inglés · ':''}${mins} min planeados · ${done} hechos`+(ex.length?` · ${ex.length} extra (${xm} min)`:'')+(sel===ti?' · hoy':'');
+  const speak=(pre,sc)=>{const f=st.fb[pre]||{};const has=sc.some((s,j)=>typeof st.pts[pre+'#'+j]==='number');
+    return `<div class="fb"><span class="fbl">¿Cómo te fue con tu profe?</span><div class="seg" role="group" aria-label="Cómo te fue">${FBR.map(([r,l])=>`<button type="button" data-fb="${pre}" data-r="${r}" aria-pressed="${f.r===r}" class="r-${r}">${l}</button>`).join('')}</div><textarea class="fbt" data-fbt="${pre}" rows="2" maxlength="500" aria-label="Qué te corrigió" placeholder="¿Qué te corrigió? Ej.: decir 'I'm agree' está mal, es 'I agree'.">${esc(f.t||'')}</textarea></div>`
+      +(sc.length?`<details class="opt"${has?' open':''}><summary>Ponerle puntaje (opcional)</summary>${scoreRows(pre,sc)}</details>`:'')};
+  const body=(pre,k,sc)=>k==='S'?speak(pre,sc):scoreRows(pre,sc);
+  const minIn=(attr,v)=>`<span class="m"><input class="mi" type="number" min="0" max="600" inputmode="numeric" ${attr} value="${v}" aria-label="Minutos"> min</span>`;
+  $('tasks').innerHTML=d.tasks.map(x=>`<li class="task${st.done[x.id]?' ok':''}"><input type="checkbox" id="c${x.id}" data-id="${x.id}" ${st.done[x.id]?'checked':''}><label for="c${x.id}"><span class="chip">${FOC[x.k]}</span><br><span class="t">${esc(x.n)}</span></label>${minIn(`data-mid="${x.id}"`,mins(x))}<p class="d">${esc(x.d)}</p>${body(x.id,x.k,x.sc)}</li>`).join('')
+   +ex.map(e=>{const c=CAT[e.c];return `<li class="task extra"><span class="xmark" aria-hidden="true"></span><span><span class="chip">Extra · ${FOC[c.k]}</span><br><span class="t">${esc(c.n)}</span></span>${minIn(`data-xmid="${esc(e.id)}"`,e.m)}<p class="d"><button type="button" class="link" data-rm="${esc(e.id)}">Quitar</button></p>${body('x'+e.id,c.k,c.sc)}</li>`}).join('');
+  renderMeta();
   if(document.activeElement!==$('note'))$('note').value=st.note[sel]||'';
   $('prev').disabled=sel===0;$('next').disabled=sel===DAYS.length-1;
 }
@@ -413,20 +438,25 @@ function strip(s){const P=v=>(v-122)/(190-122)*100;
   return `<div class="strip" aria-hidden="true"><i style="width:${P(140)}%;background:var(--paper)"></i><i style="width:${P(160)-P(140)}%;background:var(--b1)"></i><i style="width:${P(180)-P(160)}%;background:var(--okbg)"></i><i style="width:${100-P(180)}%;background:var(--ok)"></i>${s!=null?`<span class="mk" style="left:${Math.max(0,Math.min(100,P(s)))}%"></span>`:''}</div><div class="ticks"><span style="left:${P(140)}%">140</span><span style="left:${P(160)}%">160</span><span style="left:${P(180)}%">180</span></div>`}
 function spark(l){if(l.length<1)return'';const P=v=>(Math.max(120,Math.min(190,v))-120)/70*100,n=l.length;
   return `<div class="spark" aria-hidden="true"><span class="t160" style="bottom:${P(160)}%"></span>${l.map((e,i)=>`<span class="dot" style="left:${n>1?i/(n-1)*100:50}%;bottom:${P(e.s)}%"></span>`).join('')}</div><div class="sparkl"><span>${n} ${n>1?'intentos':'intento'}</span><span>${n>1?`primero ${fmtS(l[0].s)} → último ${fmtS(l[n-1].s)}`:''}</span></div>`}
+function speakCard(){const keys=[];DAYS.forEach((d,i)=>{d.tasks.filter(x=>x.k==='S').forEach(x=>keys.push([x.id,i]));exList(i).filter(e=>CAT[e.c].k==='S').forEach(e=>keys.push(['x'+e.id,i]))});
+  const fs=keys.map(([k,i])=>({...(st.fb[k]||{}),i})).filter(f=>f.r||f.t);const n=r=>fs.filter(f=>f.r===r).length;
+  const corr=fs.filter(f=>f.t).slice(-3).reverse();
+  return `<div class="card"><h3>Speaking</h3>${fs.length?`<div class="tally"><div><b class="lv-B2">${n('bien')}</b><span class="lv-B2">bien</span></div><div><b>${n('regular')}</b><span>más o menos</span></div><div><b class="lv-lo">${n('mal')}</b><span class="lv-lo">a mejorar</span></div></div>`:'<div class="est"><b style="color:var(--line)">–</b><span class="num">sin devoluciones todavía</span></div>'}<p class="need">Sin puntaje: acá se junta lo que te dice tu profe en cada clase.</p>${corr.length?`<div><span class="fbl">Últimas correcciones</span><ul class="corr">${corr.map(f=>{const dt=pd(DAYS[f.i].date);return `<li><span class="num">${dt.getDate()}/${dt.getMonth()+1}</span> ${esc(f.t)}</li>`}).join('')}</ul></div>`:''}</div>`}
 function renderLevels(){
   const es=entries();const ests={};Object.keys(PAPERS).forEach(p=>ests[p]=paperEst(es,p));
   const have=Object.keys(PAPERS).filter(p=>ests[p]);
-  const overall=have.length===5?have.reduce((a,p)=>a+ests[p].s,0)/5:null;
+  const core=['R','U','W','L'].every(p=>ests[p]);const overall=core?have.reduce((a,p)=>a+ests[p].s,0)/have.length:null;
   const grade=s=>s>=180?'grado A · C1':s>=173?'grado B · B2':s>=160?'grado C · B2':s>=140?'B1, no aprueba':'debajo de B1';
   let h=Object.keys(PAPERS).map(p=>{const e=ests[p],q=REQ[p];const L=e?lvl(e.s):null;
     const need=e?Math.max(0,Math.ceil(q.a[1]-e.pct*q.max)):null;
+    if(p==='S'&&!e)return speakCard();
     return `<div class="card"><h3>${PAPERS[p]}</h3><div class="est">${e?`<b class="lv-${L[0]}">${fmtS(e.s)}</b><span class="lv-${L[0]}">${L[1]}</span>`:'<b style="color:var(--line)">–</b><span class="num">sin puntajes todavía</span>'}</div>${strip(e?e.s:null)}<p class="need">Para 160 necesitás <b>${q.a[1]} de ${q.max}</b> (${Math.round(q.a[1]/q.max*100)}%).${e?(need>0?` Hoy rendirías unos ${Math.round(e.pct*q.max)}: te ${need>1?'faltan':'falta'} ${need} ${p==='W'||p==='S'?(need>1?'puntos':'punto'):(need>1?'respuestas o puntos':'respuesta o punto')}.`:' Hoy ya estarías aprobando esta parte.'):''}</p>${e?spark(e.list):''}</div>`}).join('');
-  h+=`<div class="card all"><h3>Nota final estimada</h3><div class="est">${overall!=null?`<b class="lv-${lvl(overall)[0]}">${Math.round(overall)}</b><span class="lv-${lvl(overall)[0]}">${grade(overall)}</span>`:'<b style="color:var(--line)">–</b>'}</div>${strip(overall)}<p class="need">${overall!=null?'Promedio de las cinco habilidades, igual que en el examen.':`Aparece cuando tengas puntajes de las cinco. Te falta${5-have.length>1?'n':''}: ${Object.keys(PAPERS).filter(p=>!ests[p]).map(p=>PAPERS[p]).join(', ')}.`}</p></div>`;
+  h+=`<div class="card all"><h3>Nota final estimada</h3><div class="est">${overall!=null?`<b class="lv-${lvl(overall)[0]}">${Math.round(overall)}</b><span class="lv-${lvl(overall)[0]}">${grade(overall)}</span>`:'<b style="color:var(--line)">–</b>'}</div>${strip(overall)}<p class="need">${overall!=null?(ests.S?'Promedio de las cinco habilidades, igual que en el examen.':'Promedio de Reading, Use of English, Writing y Listening: Speaking no entra porque no le ponés puntaje. En el examen sí cuenta, así que tomalo como orientación.'):`Aparece cuando tengas puntajes de Reading, Use of English, Writing y Listening. Te falta${['R','U','W','L'].filter(p=>!ests[p]).length>1?'n':''}: ${['R','U','W','L'].filter(p=>!ests[p]).map(p=>PAPERS[p]).join(', ')}.`}</p></div>`;
   $('cards').innerHTML=h;
   $('fAll').textContent=overall!=null?Math.round(overall):(have.length?`${have.length}/5`:'–');
   $('fAll').nextElementSibling.textContent=overall!=null?'nivel estimado':(have.length?'habilidades con nota':'nivel estimado');
   // verdict
-  if(!have.length){$('verdict').innerHTML='<p class="empty">Cuando cargues tus primeros puntajes vas a ver acá tu parte más fuerte, la más floja y qué te conviene priorizar. Hoy podés cargar Parte 1, Use of English Parte 2 y Speaking.</p>'}
+  if(!have.length){$('verdict').innerHTML='<p class="empty">Cuando cargues tus primeros puntajes vas a ver acá tu parte más fuerte, la más floja y qué te conviene priorizar. Hoy podés cargar Parte 1 y Use of English Parte 2.</p>'}
   else{const srt=have.slice().sort((a,b)=>ests[a].s-ests[b].s);const lo=srt[0],hi=srt[srt.length-1];const below=srt.filter(p=>ests[p].s<160);
     let v='';
     if(have.length>1)v+=`<p class="big">Lo mejor: <b class="lv-${lvl(ests[hi].s)[0]}">${PAPERS[hi]} (${fmtS(ests[hi].s)})</b>. Lo más flojo: <b class="lv-${lvl(ests[lo].s)[0]}">${PAPERS[lo]} (${fmtS(ests[lo].s)})</b>.</p>`;
@@ -440,13 +470,13 @@ function renderLevels(){
   $('parts').innerHTML=rows.length?rows.map(r=>{const tgt=REQ[r.p].a[1]/REQ[r.p].max;return `<div class="row"><span>${esc(r.k)}</span><span class="bar"><i style="width:${r.pct*100}%;background:${r.pct>=tgt?'var(--ok)':'var(--print)'}"></i><u style="left:${tgt*100}%"></u></span><span class="num">${Math.round(r.pct*100)}% · ${r.n}×</span></div>`}).join(''):'<p class="empty">Todavía no hay puntajes cargados.</p>';
 }
 function renderStats(){
-  const tot=ALL.reduce((a,x)=>a+x.m,0),dm=ALL.filter(x=>st.done[x.id]).reduce((a,x)=>a+x.m,0),dn=ALL.filter(x=>st.done[x.id]).length;
+  const tot=ALL.reduce((a,x)=>a+x.m,0),dm=ALL.filter(x=>st.done[x.id]).reduce((a,x)=>a+mins(x),0),dn=ALL.filter(x=>st.done[x.id]).length;
   const left=Math.round((pd('2026-12-15')-today)/864e5);
   $('fDays').textContent=left>0?left:(left===0?'¡Hoy!':'✓');
   $('fTasks').textContent=`${dn}/${ALL.length}`;
   $('pct').textContent=`${Math.round(dm/tot*100)}% del plan`;
   const exAll=Object.values(st.extra).flat(),xm=exAll.reduce((a,e)=>a+e.m,0);
-  $('skills').innerHTML=Object.keys(FOC).map(k=>{const ts=ALL.filter(x=>x.k===k),a=ts.reduce((s,x)=>s+x.m,0),b=ts.filter(x=>st.done[x.id]).reduce((s,x)=>s+x.m,0)+exAll.filter(e=>CAT[e.c]&&CAT[e.c].k===k).reduce((s,e)=>s+e.m,0);
+  $('skills').innerHTML=Object.keys(FOC).map(k=>{const ts=ALL.filter(x=>x.k===k),a=ts.reduce((s,x)=>s+x.m,0),b=ts.filter(x=>st.done[x.id]).reduce((s,x)=>s+mins(x),0)+exAll.filter(e=>CAT[e.c]&&CAT[e.c].k===k).reduce((s,e)=>s+e.m,0);
     return `<div class="row"><span>${FSH[k]}</span><span class="bar"><i style="width:${a?Math.min(100,b/a*100):0}%"></i></span><span class="num">${b}/${a} min</span></div>`}).join('');
   $('minTot').textContent=`${dm} de ${tot} minutos del plan hechos`+(xm?`, más ${xm} min de ejercicios extra.`:'.');
   renderLevels();
@@ -483,6 +513,14 @@ $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if
   lastRm={day:sel,item:l[i],pts};l.splice(i,1);if(!l.length)delete st.extra[sel];persist();render();
   $('addMsg').innerHTML=`Quitaste «${esc(CAT[lastRm.item.c].n)}». <button type="button" class="link" id="undo">Deshacer</button>`});
 $('addMsg').addEventListener('click',e=>{if(e.target.id!=='undo'||!lastRm)return;(st.extra[lastRm.day]=st.extra[lastRm.day]||[]).push(lastRm.item);Object.assign(st.pts,lastRm.pts);lastRm=null;persist();render();$('addMsg').textContent='Listo, lo volví a agregar.'});
+$('tasks').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.mid||t.dataset.xmid){const v=parseInt(t.value,10);
+    if(t.dataset.mid){const x=ALL.find(z=>z.id===t.dataset.mid);if(isNaN(v)||v===x.m)delete st.min[x.id];else st.min[x.id]=Math.max(0,Math.min(600,v))}
+    else{const it=exList(sel).find(z=>z.id===t.dataset.xmid);if(it&&!isNaN(v))it.m=Math.max(0,Math.min(600,v))}
+    persist();renderMeta();renderStats();return}
+  if(t.dataset.fbt){const k=t.dataset.fbt,f=st.fb[k]||{r:'',t:''};f.t=t.value.slice(0,500);if(f.r||f.t)st.fb[k]=f;else delete st.fb[k];persist();renderStats()}});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(!b)return;const k=b.dataset.fb,f=st.fb[k]||{r:'',t:''};f.r=f.r===b.dataset.r?'':b.dataset.r;if(f.r||f.t)st.fb[k]=f;else delete st.fb[k];
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===f.r)));persist();renderStats()});
 $('note').addEventListener('input',e=>{const v=e.target.value.slice(0,2000);if(v)st.note[sel]=v;else delete st.note[sel];persist()});
 
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -498,8 +536,8 @@ render();
   ref.onSnapshot(snap=>{
     if(!snap.metadata.fromCache)clearTimeout(to);
     const d=snap.data();
-    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length;
-    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length:0;
+    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length+Object.keys(st.min).length+Object.keys(st.fb).length;
+    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length+Object.keys(d.min||{}).length+Object.keys(d.fb||{}).length:0;
       if(!remote){if(local){dirty=true;flush()}else status('Listo para empezar. Tu progreso se guarda solo.');return}}
     if(d&&!dirty&&!saving){st=clean(d);try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
       const f=document.activeElement;if(f&&f.dataset&&f.dataset.k)renderStats();else render();
