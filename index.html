@@ -123,6 +123,38 @@ details.opt summary{cursor:pointer;padding:4px 0}
 .tpd{font-size:13px;color:var(--muted);margin-top:2px}
 .corr{margin:6px 0 0;padding-left:1.1em;font-size:14px}
 .corr li{margin-bottom:4px}
+.hdr{padding-bottom:20px}
+.hdr h1{font-size:clamp(30px,4.4vw,44px)}
+.hdr .top{margin-bottom:0}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1.5px solid var(--print);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tabrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabrow a{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabrow a:hover{color:var(--ink)}
+.tabrow a[aria-selected=true]{color:var(--print);border-bottom-color:var(--print)}
+.badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--print);color:var(--bg);font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.view.band{padding-top:clamp(24px,3vw,40px)}
+.timer .tview{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 0 10px;flex-wrap:wrap}
+.timer .tview b{font:800 44px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.presets,.chips{display:flex;flex-wrap:wrap;gap:6px}
+button.pre{min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+button.pre[aria-pressed=true]{background:var(--print);border-color:var(--print);color:var(--bg)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+button.nb#goToday{font:600 15px Inter,sans-serif;padding:0 12px}
+.rec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border-radius:10px;padding:10px 12px;margin-top:6px}
+.grow{flex:1 1 18em;min-height:44px;font:16px Inter,sans-serif;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#errK{min-height:44px;font:16px Inter,sans-serif;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ebar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:20px}
+.tog{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.tog input{width:18px;height:18px}
+.errs{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.errs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#dayNotes li{grid-template-columns:minmax(0,1fr) auto auto}
+.errs li.none{display:block;color:var(--muted)}
+.errs input[type=checkbox]{appearance:none;width:30px;height:20px;border:1.5px solid var(--print);border-radius:10px;margin:0;cursor:pointer}
+.errs input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.errs li.ok .et{color:var(--muted);text-decoration:line-through}
+.et{overflow-wrap:anywhere}
 .status{font-size:13px;color:var(--muted);margin-top:12px}
 .lvband{border-top:1.5px solid var(--print)}
 .lvhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-bottom:20px}
@@ -158,21 +190,32 @@ th{font-weight:600;color:var(--print)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 a{color:var(--print)}
 @media(max-width:860px){.tcards{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.main,.verdict{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.lab{font-size:12px;padding-right:6px}.dh{font-size:11px}.dh b{font-size:13px}.bub{height:12px}.exam{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row;gap:4px;padding:4px 3px}.exam b{font-size:13px}.figs{gap:10px 18px}.row{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}.cards{grid-template-columns:minmax(0,1fr)}#parts .row{grid-template-columns:8em minmax(0,1fr) auto}}
+@media(max-width:560px){.tabrow a{padding:0 10px}.errs li{grid-template-columns:auto minmax(0,1fr) auto}.errs li .num{grid-column:2}#dayNotes li{grid-template-columns:minmax(0,1fr) auto}#dayNotes li .num{grid-column:1}.lab{font-size:12px;padding-right:6px}.dh{font-size:11px}.dh b{font-size:13px}.bub{height:12px}.exam{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);flex-direction:row;gap:4px;padding:4px 3px}.exam b{font-size:13px}.figs{gap:10px 18px}.row{grid-template-columns:6.5em minmax(0,1fr) auto}table{font-size:13px}th,td{padding:6px 4px}.cards{grid-template-columns:minmax(0,1fr)}#parts .row{grid-template-columns:8em minmax(0,1fr) auto}}
 </style>
 
-<section class="band"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Mi plan para el B2 First for Schools</h1>
-      <p class="sub">Del 30 de noviembre al 14 de diciembre. Cada día se enfoca en una o dos habilidades. Tildá cada tarea y cargá tus puntajes: la página calcula tu nivel en cada parte con las tablas de Cambridge.</p>
-    </div>
-    <div class="figs">
-      <div class="fig"><b id="fDays">–</b><span>días al examen</span></div>
-      <div class="fig"><b id="fAll">–</b><span>nivel estimado</span></div>
-      <div class="fig"><b id="fTasks">–</b><span>tareas hechas</span></div>
-    </div>
+<header class="band hdr"><div class="wrap top">
+  <div>
+    <h1>Mi estudio para el B2 First</h1>
+    <p class="sub">Plan del 30/11 al 14/12, tus puntajes en la escala Cambridge, tus tests y tus errores, todo en un lugar.</p>
   </div>
+  <div class="figs">
+    <div class="fig"><b id="fDays">–</b><span>días al examen</span></div>
+    <div class="fig"><b id="fAll">–</b><span>nivel estimado</span></div>
+    <div class="fig"><b id="fStreak">–</b><span id="fStreakL">días seguidos</span></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Secciones"><div class="wrap tabrow" role="tablist">
+  <a href="#plan" role="tab" data-v="plan">Plan</a>
+  <a href="#nivel" role="tab" data-v="nivel">Mi nivel</a>
+  <a href="#tests" role="tab" data-v="tests">Tests</a>
+  <a href="#errores" role="tab" data-v="errores">Errores <span class="badge" id="errBadge" hidden></span></a>
+  <a href="#guia" role="tab" data-v="guia">Guía</a>
+</div></nav>
+
+<main>
+<section class="view" id="v-plan">
+<div class="band"><div class="wrap">
   <div class="sheet">
     <div class="sheet-h"><span>Hoja de práctica · tocá un día para ver sus tareas</span><span id="pct"></span></div>
     <div class="grid" id="grid"></div>
@@ -183,13 +226,12 @@ a{color:var(--print)}
       <span><i class="clsdot" style="margin:0"></i>día con clase de inglés: el único con Speaking</span>
     </div>
   </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap main">
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap main">
   <div>
     <div class="dayhead">
       <div><h2 id="dTitle"></h2><p class="meta" id="dMeta"></p></div>
-      <div class="nav"><button class="nb" id="prev" aria-label="Día anterior">‹</button><button class="nb" id="next" aria-label="Día siguiente">›</button></div>
+      <div class="nav"><button class="nb" id="goToday" hidden>Hoy</button><button class="nb" id="prev" aria-label="Día anterior">‹</button><button class="nb" id="next" aria-label="Día siguiente">›</button></div>
     </div>
     <ul class="tasks" id="tasks"></ul>
     <form class="addf" id="addf">
@@ -202,10 +244,16 @@ a{color:var(--print)}
       </div>
       <p class="empty" id="addMsg"></p>
     </form>
-    <label class="nl" for="note">¿Qué te costó hoy? ¿Qué palabras o errores querés recordar?</label>
-    <textarea id="note" placeholder="Ej.: confundí 'make' y 'do' en Parte 1; en Listening Parte 3 me perdí con los distractores."></textarea>
+    <label class="nl" for="note">Notas del día: ¿qué te costó?</label>
+    <textarea id="note" placeholder="Ej.: en Listening Parte 3 me perdí con los distractores. Los errores puntuales anotalos en la pestaña Errores."></textarea>
   </div>
   <aside>
+    <div class="panel timer">
+      <h3>Cronómetro</h3>
+      <div class="tview"><b id="tClock">10:00</b><span class="num" id="tLab">Parte suelta</span></div>
+      <div class="presets" id="presets"></div>
+      <div class="btns"><button class="btn" id="tGo">Empezar</button><button class="btn ghost" id="tReset">Reiniciar</button></div>
+    </div>
     <div class="panel">
       <h3>Minutos por habilidad</h3>
       <div id="skills"></div>
@@ -220,17 +268,13 @@ a{color:var(--print)}
     </div>
     <p class="status" id="status">Cargando tu progreso…</p>
   </aside>
-</div></section>
+</div></div>
+</section>
 
-<section class="band lvband"><div class="wrap">
-  <div class="lvhead">
-    <div>
-      <h2>Mi nivel en cada parte</h2>
-      <p class="sub">Promedio de tus últimos 3 puntajes de cada parte, pasado a la escala Cambridge. Para aprobar con B2 necesitás 160.</p>
-    </div>
-  </div>
+<section class="view band" id="v-nivel" hidden><div class="wrap">
+  <h2>Mi nivel en cada parte</h2>
+  <p class="sub">Promedio de tus últimos 3 puntajes de cada habilidad, pasado a la escala Cambridge. Para aprobar con B2 necesitás 160.</p>
   <div class="cards" id="cards"></div>
-
   <div class="verdict">
     <div class="panel">
       <h3>En qué estoy mejor y en qué peor</h3>
@@ -244,14 +288,34 @@ a{color:var(--print)}
   </div>
 </div></section>
 
-<section class="band lvband"><div class="wrap">
+<section class="view band" id="v-tests" hidden><div class="wrap">
   <h2>Mis tests</h2>
   <p class="sub">Escribí el nombre del test (por ejemplo "Test 6", o solo "6") en cualquier ejercicio que hagas como parte de un examen de práctica. Acá se junta todo y ves la nota del test en cada habilidad.</p>
   <div id="tests"></div>
   <datalist id="testNames"></datalist>
 </div></section>
 
-<section class="band guide"><div class="wrap">
+<section class="view band" id="v-errores" hidden><div class="wrap">
+  <h2>Mi lista de errores</h2>
+  <p class="sub">Anotá cada error o palabra nueva apenas aparece. Repasala antes de cada práctica y marcá lo que ya sabés: el día anterior al examen repasás solo lo pendiente.</p>
+  <form class="addf" id="errf">
+    <label for="errT">Nuevo error o palabra</label>
+    <div class="addrow">
+      <input id="errT" class="grow" maxlength="300" placeholder="Ej.: make a decision (no do a decision)" autocomplete="off">
+      <select id="errK" aria-label="Habilidad"></select>
+      <button class="btn" type="submit">Anotar</button>
+    </div>
+  </form>
+  <div class="ebar"><div class="chips" id="errChips"></div><label class="tog"><input type="checkbox" id="errHide"> Ocultar lo que ya sé</label></div>
+  <p class="empty" id="errCount"></p>
+  <ul class="errs" id="errList"></ul>
+  <p class="empty" id="errMsg"></p>
+  <h3 style="margin-top:32px">Lo que anotaste en tus días</h3>
+  <p class="sub" style="margin-top:4px">Tus notas de cada día y las correcciones de Speaking de tu profe.</p>
+  <ul class="errs" id="dayNotes"></ul>
+</div></section>
+
+<section class="view band" id="v-guia" hidden><div class="wrap">
   <h2>Cuánto necesitás para aprobar</h2>
   <p class="sub">Puntos que equivalen a cada nivel en un examen de práctica, según las tablas de conversión de Cambridge para B2 First y First for Schools. Son aproximados: Cambridge ajusta la tabla de cada examen real según su dificultad.</p>
   <div class="scroll"><table>
@@ -270,24 +334,26 @@ a{color:var(--print)}
       </ul>
     </div>
     <div>
-      <h3>Cómo ponerte nota en Writing y Speaking</h3>
+      <h3>Cómo ponerte nota</h3>
       <ul>
         <li><b>Writing (/20)</b>: de 0 a 5 en contenido (respondiste todo), comunicación (tono y tipo de texto), organización (párrafos y conectores) y lenguaje (gramática y vocabulario). Mejor si te lo corrige tu profe o Write &amp; Improve.</li>
-        <li><b>Speaking</b>: no hace falta puntaje. Marcá si te fue bien, más o menos o a mejorar, y anotá lo que te corrigió tu profe. Si algún día querés ponerle nota, hay un casillero opcional (/25).</li>
+        <li><b>Speaking</b>: no hace falta puntaje. Marcá si te fue bien, más o menos o a mejorar, y anotá lo que te corrigió tu profe.</li>
         <li>Sé honesto con vos: es mejor ver un 150 ahora que llevarte una sorpresa el 15.</li>
       </ul>
     </div>
     <div>
-      <h3>Speaking en clase y checklist de writing</h3>
+      <h3>Consejos para el día</h3>
       <ul>
-        <li>Aprovechá la clase: pedí hacer Partes 2 y 3 con un compañero y que tu profe te diga una cosa a mejorar.</li>
-        <li>Fotos: compará y especulá (<i>they might be…</i>), no describas.</li>
-        <li>Writing: 140–190 palabras, párrafos claros, registro correcto, conectores variados y 2 o 3 estructuras B2.</li>
+        <li>Reading &amp; UoE: no dejes nada en blanco, no restan puntos. En la Parte 4 escribí lo que sepas: dan puntos parciales.</li>
+        <li>Writing: 5 minutos de plan antes de escribir y 5 para revisar al final.</li>
+        <li>Listening: usá la primera escucha para elegir y la segunda para confirmar.</li>
+        <li>Speaking: compará y especulá con las fotos (<i>they might be…</i>) y hablale a tu compañero en la Parte 3.</li>
       </ul>
       <p>Material gratis: los <a href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/schools/first-for-schools/">exámenes de muestra oficiales</a> y <a href="https://writeandimprove.com/">Write &amp; Improve</a>.</p>
     </div>
   </div>
 </div></section>
+</main>
 
 <script>
 {
@@ -403,14 +469,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const ti=DAYS.findIndex(d=>pd(d.date).getTime()===today.getTime());
 let sel=ti>=0?ti:(today<pd(DAYS[0].date)?0:DAYS.length-1);
-let st={done:{},pts:{},note:{},extra:{},min:{},fb:{},test:{}};
+let st={done:{},pts:{},note:{},extra:{},min:{},fb:{},test:{},err:[]};
 const LS='planFirst.v2';
 const normT=v=>{v=String(v||'').trim().replace(/\s+/g,' ').slice(0,40);return /^\d+$/.test(v)?'Test '+v:v};
 const clean=o=>{const x={};const ex=o&&o.extra||{};Object.keys(ex).forEach(k=>{if(Array.isArray(ex[k])&&ex[k].length)x[k]=ex[k].filter(e=>e&&CAT[e.c]).map(e=>({id:String(e.id),c:e.c,m:Math.max(0,Math.min(600,+e.m||0))}))});
   const mn={};Object.entries(o&&o.min||{}).forEach(([k,v])=>{if(typeof v==='number'&&v>=0)mn[k]=Math.min(600,v)});
   const fb={};Object.entries(o&&o.fb||{}).forEach(([k,v])=>{if(v&&typeof v==='object'){const r=['bien','regular','mal'].includes(v.r)?v.r:'';const t=typeof v.t==='string'?v.t.slice(0,500):'';if(r||t)fb[k]={r,t}}});
   const ts={};Object.entries(o&&o.test||{}).forEach(([k,v])=>{const n=normT(v);if(n)ts[k]=n});
-  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x,min:mn,fb,test:ts}};
+  const er=(Array.isArray(o&&o.err)?o.err:[]).filter(e=>e&&typeof e.t==='string'&&e.t.trim()).slice(0,500).map(e=>({id:String(e.id),k:FOC[e.k]?e.k:'RU',t:e.t.slice(0,300),ok:!!e.ok,d:Number.isInteger(e.d)?e.d:0}));
+  return{done:{...(o&&o.done||{})},pts:{...(o&&o.pts||{})},note:{...(o&&o.note||{})},extra:x,min:mn,fb,test:ts,err:er}};
 try{const r=localStorage.getItem(LS);if(r)st=clean(JSON.parse(r))}catch(e){}
 
 // raw marks on the full paper -> Cambridge scale (piecewise linear through the published anchors)
@@ -454,7 +521,7 @@ function renderDay(){
    +ex.map(e=>{const c=CAT[e.c];return `<li class="task extra"><span class="xmark" aria-hidden="true"></span><span><span class="chip">Extra · ${FOC[c.k]}</span><br><span class="t">${esc(c.n)}</span></span>${minIn(`data-xmid="${esc(e.id)}"`,e.m)}<p class="d"><button type="button" class="link" data-rm="${esc(e.id)}">Quitar</button></p>${body('x'+e.id,c.k,c.sc)}</li>`}).join('');
   renderMeta();
   if(document.activeElement!==$('note'))$('note').value=st.note[sel]||'';
-  $('prev').disabled=sel===0;$('next').disabled=sel===DAYS.length-1;
+  $('prev').disabled=sel===0;$('next').disabled=sel===DAYS.length-1;$('goToday').hidden=ti<0||sel===ti;
 }
 function strip(s){const P=v=>(v-122)/(190-122)*100;
   return `<div class="strip" aria-hidden="true"><i style="width:${P(140)}%;background:var(--paper)"></i><i style="width:${P(160)-P(140)}%;background:var(--b1)"></i><i style="width:${P(180)-P(160)}%;background:var(--okbg)"></i><i style="width:${100-P(180)}%;background:var(--ok)"></i>${s!=null?`<span class="mk" style="left:${Math.max(0,Math.min(100,P(s)))}%"></span>`:''}</div><div class="ticks"><span style="left:${P(140)}%">140</span><span style="left:${P(160)}%">160</span><span style="left:${P(180)}%">180</span></div>`}
@@ -508,6 +575,10 @@ function renderLevels(){
     else v+=`<p class="big">Por ahora solo tenés nota de ${PAPERS[lo]}: <b class="lv-${lvl(ests[lo].s)[0]}">${fmtS(ests[lo].s)}</b>.</p>`;
     v+=below.length?`<p>Por debajo de 160: ${below.map(p=>PAPERS[p]).join(', ')}. Cuando te sobre tiempo, sumale práctica a ${PAPERS[lo]}.</p>`:'<p>Todas tus habilidades con nota están en 160 o más. Mantené el ritmo.</p>';
     if(overall!=null&&overall>=160&&below.length)v+=`<p>Ojo: tu promedio aprueba aunque alguna parte esté baja. Las partes fuertes compensan a las flojas, pero cuanto más parejo, más seguro.</p>`;
+    const PC={};Object.keys(CAT).forEach(c=>CAT[c].sc.forEach(x=>{if(!PC[x[2]])PC[x[2]]=c}));
+    const g2={};es.forEach(e=>{(g2[e.part]=g2[e.part]||{p:e.p,n:0,sum:0}).n++;g2[e.part].sum+=e.pct});
+    const weak=Object.entries(g2).map(([l,o])=>({l,p:o.p,pct:o.sum/o.n})).filter(r=>PC[r.l]&&r.p!=='S'&&r.pct<REQ[r.p].a[1]/REQ[r.p].max).sort((a,b)=>a.pct-b.pct)[0];
+    if(weak)v+=`<div class="rec"><span>Te conviene practicar: <b>${esc(weak.l)}</b> (${Math.round(weak.pct*100)}%)</span><button class="btn" data-rec="${PC[weak.l]}">Agregar a hoy</button></div>`;
     $('verdict').innerHTML=v}
   // parts table
   const g={};es.forEach(e=>{(g[e.part]=g[e.part]||{p:e.p,n:0,sum:0}).n++;g[e.part].sum+=e.pct});
@@ -518,13 +589,15 @@ function renderStats(){
   const tot=ALL.reduce((a,x)=>a+x.m,0),dm=ALL.filter(x=>st.done[x.id]).reduce((a,x)=>a+mins(x),0),dn=ALL.filter(x=>st.done[x.id]).length;
   const left=Math.round((pd('2026-12-15')-today)/864e5);
   $('fDays').textContent=left>0?left:(left===0?'¡Hoy!':'✓');
-  $('fTasks').textContent=`${dn}/${ALL.length}`;
-  $('pct').textContent=`${Math.round(dm/tot*100)}% del plan`;
+  $('pct').textContent=`${dn}/${ALL.length} tareas · ${Math.round(dm/tot*100)}% del plan`;
+  const act=i=>DAYS[i].tasks.some(x=>st.done[x.id])||exList(i).length>0;const last=ti>=0?ti:(today>pd(DAYS[DAYS.length-1].date)?DAYS.length-1:-1);
+  let k=0,i=last;if(i>=0&&!act(i))i--;for(;i>=0&&act(i);i--)k++;
+  $('fStreak').textContent=k;$('fStreakL').textContent=k===1?'día seguido':'días seguidos';
   const exAll=Object.values(st.extra).flat(),xm=exAll.reduce((a,e)=>a+e.m,0);
   $('skills').innerHTML=Object.keys(FOC).map(k=>{const ts=ALL.filter(x=>x.k===k),a=ts.reduce((s,x)=>s+x.m,0),b=ts.filter(x=>st.done[x.id]).reduce((s,x)=>s+mins(x),0)+exAll.filter(e=>CAT[e.c]&&CAT[e.c].k===k).reduce((s,e)=>s+e.m,0);
     return `<div class="row"><span>${FSH[k]}</span><span class="bar"><i style="width:${a?Math.min(100,b/a*100):0}%"></i></span><span class="num">${b}/${a} min</span></div>`}).join('');
   $('minTot').textContent=`${dm} de ${tot} minutos del plan hechos`+(xm?`, más ${xm} min de ejercicios extra.`:'.');
-  renderLevels();renderTests();
+  renderLevels();renderTests();renderErrors();
 }
 function render(){renderGrid();renderDay();renderStats()}
 $('reqT').innerHTML=Object.keys(PAPERS).map(p=>{const q=REQ[p];return `<tr><td>${PAPERS[p]}</td><td class="n">${q.max}</td><td class="n">${q.a[0]}</td><td class="n"><b>${q.a[1]}</b></td><td class="n">${q.a[2]}</td></tr>`}).join('');
@@ -569,10 +642,54 @@ $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if
 $('tasks').addEventListener('change',e=>{const k=e.target.dataset.test;if(!k)return;const n=normT(e.target.value);e.target.value=n;if(n)st.test[k]=n;else delete st.test[k];persist();renderStats()});
 $('note').addEventListener('input',e=>{const v=e.target.value.slice(0,2000);if(v)st.note[sel]=v;else delete st.note[sel];persist()});
 
+// tabs
+const VIEWS=['plan','nivel','tests','errores','guia'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'plan';
+  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('.tabrow a').forEach(a=>{const on=a.dataset.v===v;a.setAttribute('aria-selected',String(on));if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+$('goToday').onclick=()=>{sel=ti;render()};
+$('verdict').addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(!b)return;const day=ti>=0?ti:sel;const c=b.dataset.rec;
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);(st.extra[day]=st.extra[day]||[]).push({id,c,m:CAT[c].m});sel=day;persist();render();location.hash='plan';
+  setTimeout(()=>{$('addMsg').textContent=`Agregué «${CAT[c].n}» a este día. Cuando lo hagas, cargá el puntaje.`;const el=document.querySelector(`[data-k="x${id}#0"]`);if(el)el.scrollIntoView({block:'center'})},50)});
+// timer
+const PRE=[['Parte suelta',10],['Essay',40],['Listening',40],['R & UoE',75],['Writing',80]];
+let tDur=600,tLeft=600,tEnd=0,tInt=null,tName='Parte suelta';
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tShow(){$('tClock').textContent=fmtT(Math.max(0,Math.ceil(tLeft)));$('tLab').textContent=tName+(tInt?'':tLeft<tDur&&tLeft>0?' · en pausa':'');$('tGo').textContent=tInt?'Pausar':(tLeft<tDur&&tLeft>0?'Seguir':'Empezar')}
+function beep(){try{const A=window.AudioContext||window.webkitAudioContext;const a=new A();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}}
+function tTick(){tLeft=(tEnd-Date.now())/1000;if(tLeft<=0){clearInterval(tInt);tInt=null;tLeft=0;tShow();$('tLab').textContent='¡Tiempo! Soltá el lápiz.';beep();return}tShow()}
+$('presets').innerHTML=PRE.map(([n,m],i)=>`<button type="button" class="pre" data-pi="${i}" aria-pressed="${i===0}">${n} · ${m}′</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(!b)return;clearInterval(tInt);tInt=null;const[n,m]=PRE[+b.dataset.pi];tName=n;tDur=tLeft=m*60;
+  $('presets').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));tShow()});
+$('tGo').onclick=()=>{if(tInt){clearInterval(tInt);tInt=null;tShow();return}if(tLeft<=0)tLeft=tDur;tEnd=Date.now()+tLeft*1000;tInt=setInterval(tTick,250);tShow()};
+$('tReset').onclick=()=>{clearInterval(tInt);tInt=null;tLeft=tDur;tShow()};
+tShow();
+// errors
+let errF='all',lastErr=null;
+$('errK').innerHTML=Object.keys(FOC).map(k=>`<option value="${k}">${FSH[k]}</option>`).join('');
+try{$('errHide').checked=localStorage.getItem('planFirst.errHide')==='1'}catch(e){}
+function renderErrors(){const pend=st.err.filter(e=>!e.ok).length;$('errBadge').hidden=!pend;$('errBadge').textContent=pend;
+  const cnt=k=>st.err.filter(e=>k==='all'||e.k===k).length;
+  $('errChips').innerHTML=[['all','Todos']].concat(Object.keys(FOC).map(k=>[k,FSH[k]])).map(([k,l])=>`<button type="button" class="pre" data-ef="${k}" aria-pressed="${errF===k}">${l} (${cnt(k)})</button>`).join('');
+  const hide=$('errHide').checked;const l=st.err.filter(e=>(errF==='all'||e.k===errF)&&!(hide&&e.ok)).slice().reverse();
+  $('errCount').textContent=st.err.length?`${st.err.length} anotados · ${st.err.length-pend} ya los sabés · ${pend} para repasar`:'';
+  const dd=i=>{const d=pd(DAYS[Math.min(DAYS.length-1,Math.max(0,i))].date);return d.getDate()+'/'+(d.getMonth()+1)};
+  $('errList').innerHTML=l.length?l.map(e=>`<li class="${e.ok?'ok':''}"><input type="checkbox" data-eok="${esc(e.id)}" ${e.ok?'checked':''} aria-label="Ya lo sé"><span class="et">${esc(e.t)}</span><span class="num">${FSH[e.k]} · ${dd(e.d)}</span><button type="button" class="link" data-edel="${esc(e.id)}">Borrar</button></li>`).join('')
+    :`<li class="none">${st.err.length?'No hay nada para mostrar con este filtro.':'Todavía no anotaste errores. Empezá con los de hoy.'}</li>`;
+  const dn=[];DAYS.forEach((d,i)=>{if(st.note[i])dn.push({i,t:st.note[i],w:'Nota del día'});d.tasks.concat(exList(i).map(e=>({id:'x'+e.id,k:CAT[e.c].k}))).forEach(x=>{const k=x.id&&x.id[0]==='x'?x.id:x.id;const f=st.fb[k];if(f&&f.t)dn.push({i,t:f.t,w:'Speaking'})})});
+  $('dayNotes').innerHTML=dn.length?dn.reverse().map(n=>`<li><span class="et">${esc(n.t)}</span><span class="num">${n.w} · ${dd(n.i)}</span><button type="button" class="link" data-gday="${n.i}">Ver día</button></li>`).join(''):'<li class="none">Cuando escribas notas en un día o correcciones de Speaking, aparecen acá.</li>'}
+$('errf').addEventListener('submit',e=>{e.preventDefault();const t=$('errT').value.trim().slice(0,300);if(!t)return;st.err.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:$('errK').value,t,ok:false,d:ti>=0?ti:sel});$('errT').value='';$('errMsg').textContent='';persist();renderErrors();$('errT').focus()});
+$('errChips').addEventListener('click',e=>{const b=e.target.closest('[data-ef]');if(b){errF=b.dataset.ef;renderErrors()}});
+$('errHide').addEventListener('change',()=>{try{localStorage.setItem('planFirst.errHide',$('errHide').checked?'1':'0')}catch(e){}renderErrors()});
+$('errList').addEventListener('change',e=>{const id=e.target.dataset.eok;if(!id)return;const it=st.err.find(x=>x.id===id);if(it){it.ok=e.target.checked;persist();renderErrors()}});
+$('errList').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.edel;if(!id)return;const i=st.err.findIndex(x=>x.id===id);if(i<0)return;lastErr={i,it:st.err[i]};st.err.splice(i,1);persist();renderErrors();
+  $('errMsg').innerHTML=`Borraste «${esc(lastErr.it.t.slice(0,60))}». <button type="button" class="link" id="errUndo">Deshacer</button>`});
+$('errMsg').addEventListener('click',e=>{if(e.target.id!=='errUndo'||!lastErr)return;st.err.splice(lastErr.i,0,lastErr.it);lastErr=null;persist();renderErrors();$('errMsg').textContent='Listo, lo recuperé.'});
+$('dayNotes').addEventListener('click',e=>{const b=e.target.closest('[data-gday]');if(!b)return;sel=+b.dataset.gday;render();location.hash='plan'});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $('cp').onclick=async()=>{const c=enc(clean(st));$('imp').value=c;try{await navigator.clipboard.writeText(c);$('xmsg').textContent='Código copiado. Pegalo en el otro dispositivo y tocá "Cargar código pegado".'}catch(e){$('imp').select();$('xmsg').textContent='No pude copiarlo solo: el código está seleccionado arriba, copialo a mano.'}};
 $('ld').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(!o||typeof o!=='object'||!o.done)throw 0;st=clean(o);persist();render();$('imp').value='';$('xmsg').textContent='Listo: cargué el progreso del otro dispositivo.'}catch(e){$('xmsg').textContent='Ese código no es válido. Copialo completo y probá de nuevo.'}};
-render();
+route();render();
 (async()=>{
   let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
   if(!db){status('Tu progreso se guarda en este navegador.');$('xfer').hidden=false;return}
@@ -582,8 +699,8 @@ render();
   ref.onSnapshot(snap=>{
     if(!snap.metadata.fromCache)clearTimeout(to);
     const d=snap.data();
-    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length+Object.keys(st.min).length+Object.keys(st.fb).length+Object.keys(st.test).length;
-    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length+Object.keys(d.min||{}).length+Object.keys(d.fb||{}).length+Object.keys(d.test||{}).length:0;
+    const local=Object.keys(st.done).length+Object.keys(st.pts).length+Object.keys(st.note).length+Object.keys(st.extra).length+Object.keys(st.min).length+Object.keys(st.fb).length+Object.keys(st.test).length+st.err.length;
+    if(first&&!snap.metadata.fromCache){first=false;const remote=d?Object.keys(d.done||{}).length+Object.keys(d.pts||{}).length+Object.keys(d.note||{}).length+Object.keys(d.extra||{}).length+Object.keys(d.min||{}).length+Object.keys(d.fb||{}).length+Object.keys(d.test||{}).length+(Array.isArray(d.err)?d.err.length:0):0;
       if(!remote){if(local){dirty=true;flush()}else status('Listo para empezar. Tu progreso se guarda solo.');return}}
     if(d&&!dirty&&!saving){st=clean(d);try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
       const f=document.activeElement;if(f&&f.dataset&&f.dataset.k)renderStats();else render();
