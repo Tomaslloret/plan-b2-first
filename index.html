@@ -275,9 +275,9 @@ a{color:var(--print)}
       <div id="skills"></div>
       <p class="empty" id="minTot"></p>
     </div>
-    <div class="panel" id="xfer" hidden>
+    <div class="panel" id="xfer">
       <h3>Llevar tu progreso a otro dispositivo</h3>
-      <p class="empty">Acá el progreso se guarda en este navegador. Para seguir en otro lado, copiá tu código y pegalo allá.</p>
+      <p class="empty" id="xinfo">Copiá tu código acá y pegalo en el otro lado (o al revés). Lo que pegás se suma a lo que ya tenés: no se borra nada.</p>
       <div class="btns"><button class="btn" id="cp">Copiar mi código</button><button class="btn" id="ld">Cargar código pegado</button></div>
       <textarea id="imp" placeholder="Pegá acá el código de otro dispositivo"></textarea>
       <p class="empty" id="xmsg"></p>
@@ -681,11 +681,14 @@ $('errMsg').addEventListener('click',e=>{if(e.target.id!=='errUndo'||!lastErr)re
 $('dayNotes').addEventListener('click',e=>{const b=e.target.closest('[data-gday]');if(!b)return;sel=+b.dataset.gday;render();location.hash='plan'});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 $('cp').onclick=async()=>{const c=enc(clean(st));$('imp').value=c;try{await navigator.clipboard.writeText(c);$('xmsg').textContent='Código copiado. Pegalo en el otro dispositivo y tocá "Cargar código pegado".'}catch(e){$('imp').select();$('xmsg').textContent='No pude copiarlo solo: el código está seleccionado arriba, copialo a mano.'}};
-$('ld').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(!o||typeof o!=='object'||!o.done)throw 0;st=clean(o);persist();render();$('imp').value='';$('xmsg').textContent='Listo: cargué el progreso del otro dispositivo.'}catch(e){$('xmsg').textContent='Ese código no es válido. Copialo completo y probá de nuevo.'}};
+function mergeIn(a,b){const r=clean(a),o=clean(b);['done','pts','note','min','fb','test','cls'].forEach(k=>{r[k]={...o[k],...r[k]}});
+  Object.keys(o.extra).forEach(d=>{const l=r.extra[d]||[];r.extra[d]=l.concat(o.extra[d].filter(e=>!l.some(x=>x.id===e.id)))});
+  r.err=r.err.concat(o.err.filter(e=>!r.err.some(x=>x.id===e.id)));return r}
+$('ld').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim().replace(/\s+/g,'')))));if(!o||typeof o!=='object'||!o.done)throw 0;st=mergeIn(st,o);persist();render();$('imp').value='';$('xmsg').textContent='Listo: sumé ese progreso a lo que ya tenías acá. No se borró nada.'}catch(e){$('xmsg').textContent='Ese código no es válido. Copialo completo y probá de nuevo.'}};
 route();render();
 (async()=>{
   let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
-  if(!db){status('Tu progreso se guarda en este navegador.');$('xfer').hidden=false;return}
+  if(!db){status('Tu progreso se guarda en este navegador.');return}
   ref=db.doc('progress/main');
   const to=setTimeout(()=>status('Todavía no pude conectar con el guardado; mientras tanto queda en este navegador.'),10000);
   let first=true;
